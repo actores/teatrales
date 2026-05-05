@@ -46,7 +46,9 @@ class Index extends Component
         $this->identificacion = $user->identificacion;
         $this->genero = $user->genero;
         $this->tipo_socio = $user->tipo_socio;
-        $this->fecha_nacimiento = $user->fecha_nacimiento;
+        $this->fecha_nacimiento = $user->fecha_nacimiento 
+        ? \Carbon\Carbon::parse($user->fecha_nacimiento)->format('Y-m-d') 
+        : null;
         $this->direccion = $user->direccion;
         $this->telefono = $user->telefono;
         $this->estado = $user->estado;

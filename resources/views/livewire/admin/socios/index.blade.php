@@ -104,113 +104,119 @@
         </div>
     </div>
 
-    {{-- MODAL CRUD --}}
-    <div x-show="open"
-        x-transition:enter="transition ease-out duration-300"
-        x-transition:enter-start="opacity-0 scale-95"
-        x-transition:enter-end="opacity-100 scale-100"
-        class="fixed inset-0 z-50 overflow-y-auto" x-cloak>
+{{-- MODAL CRUD --}}
+<div x-show="open"
+    x-transition:enter="transition ease-out duration-300"
+    x-transition:enter-start="opacity-0 scale-95"
+    x-transition:enter-end="opacity-100 scale-100"
+    {{-- Subimos el z-index a 60 para que gane al navbar --}}
+    class="fixed inset-0 z-[60] overflow-y-auto" x-cloak>
 
-        <div class="flex items-center justify-center min-h-screen p-4">
-            <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" @click="open = false"></div>
+    {{-- Cambiamos items-center por items-start y añadimos pt-24 (ajustable) --}}
+    <div class="flex items-start justify-center min-h-screen p-4 pt-32">
+        
+        {{-- Fondo oscuro --}}
+        <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" @click="open = false"></div>
 
-            <div class="relative bg-white w-full max-w-2xl rounded-[2.5rem] shadow-2xl overflow-hidden">
-                <div class="h-2 w-full bg-[#ff6600]"></div>
-                <div class="p-8 md:p-12">
-                    <div class="flex justify-between items-center mb-8">
-                        <h2 class="text-3xl font-outfit font-900 text-slate-900 tracking-tighter uppercase">
-                            {{ $userId ? 'Actualizar Socio' : 'Registrar Nuevo' }}
-                        </h2>
-                        <button @click="open = false" class="text-slate-400 hover:text-slate-900">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path d="M6 18L18 6M6 6l12 12" stroke-width="2" />
-                            </svg>
-                        </button>
+        {{-- Contenedor del Modal - Añadimos mb-10 para que no pegue abajo al hacer scroll --}}
+        <div class="relative bg-white w-full max-w-2xl rounded-[2.5rem] shadow-2xl overflow-hidden mb-10">
+            <div class="h-2 w-full bg-[#ff6600]"></div>
+            
+            <div class="p-8 md:p-12">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-outfit font-900 text-slate-900 tracking-tighter uppercase">
+                        {{ $userId ? 'Actualizar Socio' : 'Registrar Nuevo' }}
+                    </h2>
+                    <button @click="open = false" class="text-slate-400 hover:text-slate-900">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 18L18 6M6 6l12 12" stroke-width="2" />
+                        </svg>
+                    </button>
+                </div>
+
+                <form wire:submit="guardar" class="space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        {{-- Fila 1 --}}
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Nombre Completo</label>
+                            <input wire:model="name" type="text" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-[#ff6600] text-sm">
+                            @error('name') <span class="text-red-500 text-[10px] ml-4">{{ $message }}</span> @enderror
+                        </div>
+
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Correo Electrónico</label>
+                            <input wire:model="email" type="email" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-[#ff6600] text-sm">
+                            @error('email') <span class="text-red-500 text-[10px] ml-4">{{ $message }}</span> @enderror
+                        </div>
+
+                        {{-- Fila 2 --}}
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Cédula / ID</label>
+                            <input wire:model="identificacion" type="text" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-[#ff6600] text-sm">
+                            @error('identificacion') <span class="text-red-500 text-[10px] ml-4">{{ $message }}</span> @enderror
+                        </div>
+
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Tipo de Socio</label>
+                            <select wire:model="tipo_socio" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-[#ff6600] text-sm">
+                                <option value="">Seleccionar...</option>                                        
+                                <option value="Adherido">Adherido</option>
+                                <option value="P. Derecho">P. Derecho</option>
+                            </select>
+                            @error('tipo_socio') <span class="text-red-500 text-[10px] ml-4">{{ $message }}</span> @enderror
+                        </div>
+
+                        {{-- Fila 3 --}}
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Género</label>
+                            <select wire:model="genero" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-[#ff6600] text-sm">
+                                <option value="">Seleccionar...</option>
+                                <option value="Hombre">Hombre</option>
+                                <option value="Mujer">Mujer</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Fecha Nacimiento</label>
+                            <input wire:model="fecha_nacimiento" type="date" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-[#ff6600] text-sm">
+                        </div>
                     </div>
 
-                    <form wire:submit="guardar" class="space-y-5">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                            <div class="space-y-1">
-                                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Nombre Completo</label>
-                                <input wire:model="name" type="text" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-[#ff6600] text-sm">
-                                @error('name') <span class="text-red-500 text-[10px] ml-4">{{ $message }}</span> @enderror
-                            </div>
-
-                            <div class="space-y-1">
-                                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Correo Electrónico</label>
-                                <input wire:model="email" type="email" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-[#ff6600] text-sm">
-                                @error('email') <span class="text-red-500 text-[10px] ml-4">{{ $message }}</span> @enderror
-                            </div>
-
-                            <div class="space-y-1">
-                                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Cédula / ID</label>
-                                <input wire:model="identificacion" type="text" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-[#ff6600] text-sm">
-                                @error('identificacion') <span class="text-red-500 text-[10px] ml-4">{{ $message }}</span> @enderror
-                            </div>
-
-                            <div class="space-y-1">
-                                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Tipo de Socio</label>
-                                <div class="space-y-1">
-                                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Tipo de Socio</label>
-                                    <select wire:model="tipo_socio" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-[#ff6600] text-sm">
-                                        <option value="">Seleccionar...</option>
-                                        <option value="Adherido">Adherido</option>
-                                        <option value="P. Derecho">P. Derecho</option>
-                                    </select>
-                                    @error('tipo_socio') <span class="text-red-500 text-[10px] ml-4">{{ $message }}</span> @enderror
-                                </div>
-                            </div>
-
-                            <div class="space-y-1">
-                                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Género</label>
-                                <select wire:model="genero" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-[#ff6600] text-sm">
-                                    <option value="">Seleccionar...</option>
-                                    <option value="Masculino">Masculino</option>
-                                    <option value="Femenino">Femenino</option>
-                                    <option value="Otro">Otro</option>
-                                </select>
-                            </div>
-
-                            <div class="space-y-1">
-                                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Fecha Nacimiento</label>
-                                <input wire:model="fecha_nacimiento" type="date" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-[#ff6600] text-sm">
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                            <div class="space-y-1">
-                                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Teléfono</label>
-                                <input wire:model="telefono" type="text" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-[#ff6600] text-sm">
-                            </div>
-                            <div class="space-y-1">
-                                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Estado Cuenta</label>
-                                <select wire:model="estado" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-[#ff6600] text-sm font-bold">
-                                    <option value="Activo">ACTIVO</option>
-                                    <option value="Inactivo">INACTIVO</option>
-                                </select>
-                            </div>
-                        </div>
-
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div class="space-y-1">
-                            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Dirección</label>
-                            <input wire:model="direccion" type="text" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-[#ff6600] text-sm">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Teléfono</label>
+                            <input wire:model="telefono" type="text" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-[#ff6600] text-sm">
                         </div>
-
                         <div class="space-y-1">
-                            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Contraseña {{ $userId ? '(Dejar vacío para mantener)' : '' }}</label>
-                            <input wire:model="password" type="password" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-[#ff6600] text-sm">
-                            @error('password') <span class="text-red-500 text-[10px] ml-4">{{ $message }}</span> @enderror
+                            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Estado Cuenta</label>
+                            <select wire:model="estado" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-[#ff6600] text-sm font-bold">
+                                <option value="Activo">ACTIVO</option>
+                                <option value="Inactivo">INACTIVO</option>
+                            </select>
                         </div>
+                    </div>
 
-                        <div class="flex gap-4 pt-8">
-                            <button type="button" @click="open = false" class="flex-1 py-4 bg-slate-100 text-slate-500 rounded-2xl font-bold text-xs uppercase hover:bg-slate-200 transition-all tracking-widest">Cerrar</button>
-                            <button type="submit" class="flex-1 py-4 bg-[#ff6600] text-white rounded-2xl font-bold text-xs uppercase shadow-lg shadow-orange-100 hover:bg-slate-950 transition-all tracking-widest">
-                                {{ $userId ? 'Guardar Cambios' : 'Confirmar Registro' }}
-                            </button>
-                        </div>
-                    </form>
-                </div>
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Dirección</label>
+                        <input wire:model="direccion" type="text" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-[#ff6600] text-sm">
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4">Contraseña {{ $userId ? '(Dejar vacío para mantener)' : '' }}</label>
+                        <input wire:model="password" type="password" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-[#ff6600] text-sm">
+                        @error('password') <span class="text-red-500 text-[10px] ml-4">{{ $message }}</span> @enderror
+                    </div>
+
+                    <div class="flex gap-4 pt-8">
+                        <button type="button" @click="open = false" class="flex-1 py-4 bg-slate-100 text-slate-500 rounded-2xl font-bold text-xs uppercase hover:bg-slate-200 transition-all tracking-widest">Cerrar</button>
+                        <button type="submit" class="flex-1 py-4 bg-[#ff6600] text-white rounded-2xl font-bold text-xs uppercase shadow-lg shadow-orange-100 hover:bg-slate-950 transition-all tracking-widest">
+                            {{ $userId ? 'Guardar Cambios' : 'Confirmar Registro' }}
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
+</div>
 </div>

@@ -176,8 +176,7 @@
     ['url' => '#cronograma', 'label' => 'CALENDARIO'],
     ['url' => '#anexos', 'label' => 'PREPÁRATE'],
     ['url' => '#exclusiones', 'label' => 'EXCLUSIÓN'],
-    ['url' => route('inscritos.publico'), 'label' => 'VER INSCRITOS'],
-    ['url' => '#pasos', 'label' => '¿CÓMO POSTULARSE?', 'cta' => true],
+    ['url' => route('inscritos.publico'), 'label' => 'VER MI ESTADO', 'cta' => true],
     ];
     @endphp
 
@@ -313,10 +312,10 @@
                         {{-- Icono de Cámara de Cine Profesional --}}
                         @if(isset($item['cta']))
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="7" width="12" height="10" rx="2" ry="2"></rect>
-                            <path d="M22 7l-8 5 8 5V7z"></path>
-                            <circle cx="5" cy="4" r="1.5" fill="currentColor"></circle>
-                            <circle cx="11" cy="4" r="1.5" fill="currentColor"></circle>
+                            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                            <path d="M9 12h6"></path>
+                            <path d="M9 16h6"></path>
                         </svg>
                         @endif
 
@@ -1252,7 +1251,7 @@
                     <li class="flex gap-4"><span class="text-red-600 font-bold text-xl">✕</span> No cumple con los requisitos mínimos de participación.</li>
                     <li class="flex gap-4"><span class="text-red-600 font-bold text-xl">✕</span> Participa en más de una propuesta dentro de la presente convocatoria.</li>
                     <li class="flex gap-4"><span class="text-red-600 font-bold text-xl">✕</span> Oculta información relevante o presenta información falsa.</li>
-                    <li class="flex gap-4"><span class="text-red-600 font-bold text-xl">✕</span> No diligencia o firma la documentación  obligatoria.</li>
+                    <li class="flex gap-4"><span class="text-red-600 font-bold text-xl">✕</span> No diligencia o firma la documentación obligatoria.</li>
                     <li class="flex gap-4"><span class="text-red-600 font-bold text-xl">✕</span> No atiende las solicitudes de subsanación dentro del plazo establecido.</li>
                     <li class="flex gap-4"><span class="text-red-600 font-bold text-xl">✕</span> Interfiera o intente interferir en el proceso.</li>
                     <li class="flex gap-4"><span class="text-red-600 font-bold text-xl">✕</span> Realiza prácticas abusivas, acoso o amenazas.</li>
