@@ -58,15 +58,32 @@ class InscripcionEtapa2 extends Component
             'elenco.*.archivo_autorizacion' => 'mimes:pdf|max:5120',
         ];
 
+        $messages = [
+            // Excel
+            'presupuesto.mimes' => 'El presupuesto debe ser un archivo de tipo: Excel.',
+            'cronograma.mimes'  => 'El cronograma debe ser un archivo de tipo: Excel.',
+
+            // PDFs
+            'guionFinal.mimes'        => 'El guion final debe ser un archivo de tipo: PDF.',
+            'radicadoGuion.mimes'     => 'El radicado debe ser un archivo de tipo: PDF.',
+            'propuestaCreativa.mimes' => 'La propuesta creativa debe ser un archivo de tipo: PDF.',
+            'elenco.*.archivo_autorizacion.mimes' => 'La autorización debe ser un archivo de tipo: PDF.',
+
+            // Genérico para peso
+            'max' => 'El archivo no debe superar el peso permitido.',
+        ];
+
         try {
             if (isset($rules[$propertyName]) || str_contains($propertyName, 'elenco.')) {
-                $this->validateOnly($propertyName, $rules);
+                $this->validateOnly($propertyName, $rules, $messages);
             }
         } catch (\Illuminate\Validation\ValidationException $e) {
             if (str_contains($propertyName, 'elenco.')) {
                 $parts = explode('.', $propertyName);
                 $index = $parts[1];
-                $this->elenco[$index]['archivo_autorizacion'] = null;
+                if (isset($parts[2]) && $parts[2] === 'archivo_autorizacion') {
+                    $this->elenco[$index]['archivo_autorizacion'] = null;
+                }
             } else {
                 $this->$propertyName = null;
             }
@@ -77,7 +94,6 @@ class InscripcionEtapa2 extends Component
             $this->resetValidation('elenco_incompleto');
         }
     }
-
     /**
      * Valida que las filas actuales del elenco estén completas antes de permitir agregar más.
      */
@@ -280,16 +296,33 @@ class InscripcionEtapa2 extends Component
         // --------------------------------------------------------------
 
         $this->validate([
-            'guionFinal'         => 'required|mimes:pdf|max:20480',
-            'radicadoGuion'      => 'required|mimes:pdf|max:10240',
-            'propuestaCreativa'  => 'required|mimes:pdf|max:20480',
-            'presupuesto'        => 'required|mimes:xlsx,xls|max:10240',
-            'cronograma'         => 'required|mimes:xlsx,xls|max:10240',
+            'guionFinal'                    => 'required|mimes:pdf|max:20480',
+            'radicadoGuion'                 => 'required|mimes:pdf|max:10240',
+            'propuestaCreativa'             => 'required|mimes:pdf|max:20480',
+            'presupuesto'                   => 'required|mimes:xlsx,xls|max:10240',
+            'cronograma'                    => 'required|mimes:xlsx,xls|max:10240',
             'elenco.*.identificacion'       => 'required',
             'elenco.*.encontrado'           => 'accepted',
             'elenco.*.archivo_autorizacion' => 'required|mimes:pdf|max:5120',
         ], [
-            'elenco.*.encontrado.accepted' => 'Debe validar la cédula.',
+            // Mensajes para Excel
+            'presupuesto.mimes' => 'El presupuesto debe ser un archivo de tipo: Excel.',
+            'presupuesto.max'   => 'El presupuesto no debe pesar más de 10MB.',
+
+            'cronograma.mimes'  => 'El cronograma debe ser un archivo de tipo: Excel.',
+            'cronograma.max'    => 'El cronograma no debe pesar más de 10MB.',
+
+            // Mensajes para PDFs
+            'guionFinal.mimes'        => 'El guion final debe ser un archivo de tipo: PDF.',
+            'radicadoGuion.mimes'     => 'El radicado debe ser un archivo de tipo: PDF.',
+            'propuestaCreativa.mimes' => 'La propuesta creativa debe ser un archivo de tipo: PDF.',
+
+            // Mensajes para el Elenco
+            'elenco.*.encontrado.accepted'        => 'Debe validar la cédula.',
+            'elenco.*.archivo_autorizacion.mimes' => 'La autorización debe ser un archivo de tipo: PDF.',
+            'elenco.*.archivo_autorizacion.max'   => 'La autorización no debe pesar más de 5MB.',
+
+            // Mensaje global
             'required' => 'Obligatorio.',
         ]);
 
@@ -347,7 +380,7 @@ class InscripcionEtapa2 extends Component
                 Log::error("Error enviando correos Etapa 2 [" . $this->proyecto->codigo_radicado . "]: " . $e->getMessage());
             }
 
-            $mensaje = 'Tu proyecto "' . strtoupper($this->proyecto->titulo) . '" ha sido radicado correctamente en Etapa 2. Revisa tu correo electrónico.';
+            $mensaje = 'Tu proyecto "' . strtoupper($this->proyecto->titulo) . '" va a entrar a estado de revisión, espera los resultados hasa el 4 de junio 2026.';
 
             Auth::logout();
             session()->invalidate();

@@ -122,9 +122,9 @@
             {{-- HEADER --}}
             <header class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div class="border-l-4 border-[#ff6600] pl-6">
-                    <span class="text-[#ff6600] font-bold text-[10px] uppercase tracking-[4px] mb-2 block">EXPEDIENTE: {{ $proyecto->codigo_radicado }}</span>
+                    <span class="text-[#ff6600] font-bold text-[10px] uppercase tracking-[4px] mb-2 block">{{ $proyecto->codigo_radicado }}</span>
                     <h1 class="font-outfit text-5xl md:text-6xl font-900 text-slate-800 leading-none uppercase tracking-tighter">
-                        DETALLES <span class="text-[#ff6600]">TÉCNICOS</span>
+                        POSTULACIÓN <span class="text-[#ff6600]">ETAPA 2</span>
                     </h1>
                 </div>
                 <div class="hidden md:block text-right">
@@ -136,23 +136,100 @@
             <form wire:submit.prevent="guardar" class="space-y-10">
                 {{-- 1. SECCIÓN ELENCO --}}
                 <section class="bg-white rounded-[2.5rem] p-10 border border-slate-100 shadow-sm relative overflow-hidden">
+                    <div class="mb-10 p-10 bg-white border border-slate-200 md:rounded-[3rem] shadow-sm font-sans">
 
-                    <div class="mb-8 flex flex-col md:flex-row items-center gap-5 p-6 bg-amber-50 border border-amber-100 rounded-[2rem] transition-all hover:bg-amber-100/50">
-                        <div class="flex-shrink-0 w-12 h-12 bg-amber-500/10 rounded-2xl flex items-center justify-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                            </svg>
+                        <!-- Encabezado de Advertencia -->
+                        <div class="flex items-start gap-6 pb-10 border-b border-slate-100">
+                            <div class="flex-shrink-0 w-16 h-16 bg-[#ff6600] text-white rounded-2xl flex items-center justify-center shadow-lg shadow-orange-100">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-black text-slate-900 uppercase tracking-tighter">
+                                    Información Importante
+                                </h4>
+                                <p class="text-base text-[#ff6600] font-bold mt-1">
+                                    Esta etapa NO CUENTA CON PERIODO DE SUBSANACIÓN
+                                </p>
+                            </div>
                         </div>
 
-                        <div class="flex-grow text-center md:text-left">
-                            <h4 class="text-sm font-bold text-amber-900 uppercase tracking-wider">
-                                ¡Importante: Sin periodo de subsanación!
-                            </h4>
-                            <p class="text-xs text-amber-800/80 mt-1 leading-relaxed">
-                                Recuerda que en esta etapa <strong>no se permite la corrección de documentos</strong>. Los datos tuyos y de todo tu elenco deben estar debidamente actualizados ante la sociedad; cualquier inconsistencia será <strong>causal de descalificación inmediata</strong>.
-                            </p>
+                        <!-- Contenido Técnico -->
+                        <div class="mt-10 space-y-12">
+
+                            <!-- 1. Inscripción -->
+                            <div class="flex flex-col md:flex-row gap-6 md:gap-16">
+                                <div class="w-full md:w-80">
+                                    <h5 class="text-base font-black text-slate-800 uppercase tracking-widest">1. Inscripción del elenco</h5>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="text-base text-slate-600 space-y-2">
+                                        <p>Todo el cast principal debe ser socio y mayor de edad.</p>
+                                        <p>Cada integrante debe contar con su carta de intención diligenciada (anexo 5)</p>
+                                        <p>Si el proponente hace parte del elenco, también debe adjuntarla.</p>
+                                        <p class="pt-2">❌ No se permite la participación de menores de edad, ni como figurantes ni personal de apoyo.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="h-px bg-slate-100 w-full"></div>
+
+                            <!-- 2. Anexo 6 -->
+                            <div class="flex flex-col md:flex-row gap-6 md:gap-16">
+                                <div class="w-full md:w-80">
+                                    <h5 class="text-base font-black text-slate-800 uppercase tracking-widest">2. Anexo 6 - Propuesta creativa</h5>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="text-base text-slate-600 space-y-2">
+                                        <p>Debe responderse TODOS los ítems solicitados.</p>
+                                        <p>Puedes incluir referentes, enlaces, imágenes o pantallazos que permitan visualizar como será tu proyecto.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="h-px bg-slate-100 w-full"></div>
+
+                            <!-- 3. Anexo 7 -->
+                            <div class="flex flex-col md:flex-row gap-6 md:gap-16">
+                                <div class="w-full md:w-80">
+                                    <h5 class="text-base font-black text-slate-800 uppercase tracking-widest">3. Anexo 7 - Presupuesto</h5>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="text-base text-slate-600 space-y-2">
+                                        <p>Debe ser coherente con el honorario del director en el Anexo 1 (Manifestación de director).</p>
+                                        <p>Debe ser coherente con el honorario del elenco en el Anexo 5 (Cartas de intención del elenco).</p>
+                                        <p>Incluir en el presupuesto los honorarios de director y elenco según lo acordado.</p>
+                                        <p class="font-bold text-slate-900 pt-2">💰 El incentivo es de $45.000.000.</p>
+                                        <p>❌ No se permite financiación adicional ni patrocinio externo.</p>
+                                        <p class="text-amber-600 font-bold">⚠️ Cualquier valor por encima o por debajo genera exclusión automática.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="h-px bg-slate-100 w-full"></div>
+
+                            <!-- 4. Anexo 8 e Importante -->
+                            <div class="flex flex-col md:flex-row gap-6 md:gap-16">
+                                <div class="w-full md:w-80">
+                                    <h5 class="text-base font-black text-slate-800 uppercase tracking-widest">4. Anexo 8 - Cronograma</h5>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="text-base text-slate-600 space-y-6">
+                                        <p>Debes señalar con una “X” dos días tentativos en la semana destinada por ACTORES S.C.G. para el contenido promocional, en caso de ser seleccionado.</p>
+
+                                        <div class="p-6 bg-slate-50 border-l-4 border-red-500 rounded-r-2xl">
+                                            <p class="font-black text-slate-900 uppercase tracking-tight mb-2">⚠️ Importante</p>
+                                            <p class="mb-2">❌ No incluyas logos, nombres o elementos que identifiquen al proponente.</p>
+                                            <p>Este material es exclusivamente para evaluación de jurados.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
+
                     {{-- CABECERA SECCIÓN --}}
                     <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-6 border-b border-slate-100 pb-8">
                         <div class="flex items-center gap-4">
@@ -162,7 +239,7 @@
                         @if(!collect($elenco)->contains('identificacion', $socio->identificacion))
                         <button type="button"
                             wire:click="agregarProponenteComoMiembro"
-                            class="px-6 py-3 bg-slate-100 text-slate-600 rounded-xl font-bold text-[10px] uppercase tracking-widest hover:bg-slate-200 transition-all shadow-sm">
+                            class="px-6 py-3 bg-[#ff6600] text-white rounded-xl font-bold text-[10px] uppercase tracking-widest hover:bg-[#e65c00] transition-all shadow-sm">
                             Yo Actuaré
                         </button>
                         @endif
@@ -294,11 +371,11 @@
                                             {{-- BOTÓN DESCARGA --}}
                                             <a href="{{ asset('storage/formatos/etapa_02/anexo-05-carta-de-intencion-del-elenco.pdf') }}"
                                                 target="_blank"
-                                                class="shrink-0 flex items-center justify-center gap-2 px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-[9px] font-black text-slate-500 uppercase tracking-widest hover:border-[#ff6600] hover:text-[#ff6600] transition-all group shadow-sm">
+                                                class="shrink-0 flex items-center justify-center gap-2 px-4 py-2 bg-[#ff6600] border border-transparent rounded-xl text-[9px] font-black text-white uppercase tracking-widest hover:bg-[#e65c00] transition-all group shadow-sm">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                                                 </svg>
-                                                Descargar Formato
+                                                Descargar anexo
                                             </a>
                                         </div>
 
@@ -376,8 +453,15 @@
                     </div>
 
                     <div class="mt-8 flex justify-center">
-                        <button type="button" wire:click="agregarMiembro" class="group flex items-center gap-3 px-8 py-4 bg-white border-2 border-dashed border-slate-200 text-slate-500 rounded-2xl font-bold text-[11px] uppercase tracking-[2px] hover:border-[#ff6600] hover:text-[#ff6600] transition-all">
-                            <span class="flex items-center justify-center w-6 h-6 bg-slate-100 text-slate-400 rounded-lg group-hover:bg-[#ff6600] group-hover:text-white transition-colors">+</span> Agregar miembro a mi elenco
+                        <button type="button"
+                            wire:click="agregarMiembro"
+                            class="group flex items-center gap-3 px-8 py-4 bg-white border-2 border-dashed border-[#ff6600] text-[#ff6600] rounded-2xl font-bold text-[11px] uppercase tracking-[2px] hover:bg-orange-50 transition-all">
+
+                            <span class="flex items-center justify-center w-6 h-6 bg-[#ff6600] text-white rounded-lg transition-colors">
+                                +
+                            </span>
+
+                            Agregar miembro a mi elenco
                         </button>
                     </div>
                 </section>
@@ -387,13 +471,13 @@
                 <section class="bg-white rounded-[2.5rem] p-10 border border-slate-100 shadow-sm">
                     <div class="flex items-center gap-4 mb-10">
                         <div class="h-8 w-1 bg-[#ff6600] rounded-full"></div>
-                        <h2 class="font-outfit text-2xl font-800 text-slate-800 uppercase tracking-tight">2. Documentación Técnica (PDF)</h2>
+                        <h2 class="font-outfit text-2xl font-800 text-slate-800 uppercase tracking-tight">2. Guion</h2>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                         @foreach([
                         ['model' => 'guionFinal', 'label' => 'Guion Final', 'desc' => 'Versión Definitiva', 'hasDownload' => false],
-                        ['model' => 'radicadoGuion', 'label' => 'Radicado DNDA', 'desc' => 'Derechos de Autor', 'hasDownload' => false]
+                        ['model' => 'radicadoGuion', 'label' => 'Evidencia del radicado del guion ante la dnda', 'desc' => 'Derechos de Autor', 'hasDownload' => false]
                         ] as $doc)
 
                         <div class="p-6 bg-slate-50/50 rounded-[2rem] border border-slate-100 flex flex-col justify-between group hover:border-orange-200 transition-all"
@@ -473,7 +557,7 @@
                 <section class="bg-white rounded-[2.5rem] p-10 border border-slate-100 shadow-sm mt-10">
                     <div class="flex items-center gap-4 mb-10">
                         <div class="h-8 w-1 bg-[#ff6600] rounded-full"></div>
-                        <h2 class="font-outfit text-2xl font-800 text-slate-800 uppercase tracking-tight">3. Presupuesto, Cronograma y Propuesta</h2>
+                        <h2 class="font-outfit text-2xl font-800 text-slate-800 uppercase tracking-tight">3. Propuesta, Presupuesto y Cronograma</h2>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -500,13 +584,13 @@
                             <div class="flex flex-col gap-4">
                                 {{-- BOTÓN DE DESCARGA (ESTILO ANEXO 4) --}}
                                 <a href="{{ asset('storage/formatos/'.$xls['file']) }}" target="_blank"
-                                    class="group flex items-center justify-center gap-2 w-full py-3 bg-white text-slate-600 rounded-xl text-[10px] font-bold uppercase tracking-[0.15em] border border-slate-200 shadow-sm hover:shadow-md hover:border-[#ff6600] hover:text-[#ff6600] transition-all duration-300">
+                                    class="group flex items-center justify-center gap-2 w-full py-3 bg-[#ff6600] text-white rounded-xl text-[10px] font-bold uppercase tracking-[0.15em] border border-transparent shadow-sm hover:shadow-md hover:bg-[#e65c00] transition-all duration-300">
 
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                                     </svg>
 
-                                    <span>Descargar Formato</span>
+                                    <span>Descargar anexo</span>
                                 </a>
 
                                 <div class="relative" wire:key="wrap-xls-{{ $xls['model'] }}-{{ $this->{$xls['model']} ? 'filled' : 'empty' }}">

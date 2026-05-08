@@ -154,6 +154,48 @@
 
     <main class="max-w-[1500px] mx-auto px-8 pt-16">
 
+        {{-- COMUNICADO OFICIAL FONDO NARANJA --}}
+        <div class="my-12 relative overflow-hidden rounded-2xl md:rounded-[3rem]">
+            {{-- Fondo Sólido Naranja --}}
+            <div class="bg-brand-orange p-8 md:p-14 relative overflow-hidden">
+
+                {{-- Decoración de fondo (Patrón de líneas sutil) --}}
+                <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#000 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+                <div class="relative z-10 flex flex-col gap-6">
+                    {{-- Badge Técnico Superior --}}
+                    <div class="flex items-center gap-3">
+                        <div class="bg-black text-brand-orange font-mono text-[10px] px-3 py-1 uppercase tracking-[3px] font-bold">
+                            COMUNICADO OFICIAL
+                        </div>
+                        <div class="h-[1px] flex-grow bg-black/20"></div>
+                    </div>
+
+                    {{-- Texto Principal --}}
+                    <div class="space-y-2">
+                        <p class="font-mono text-lg md:text-2xl text-black tracking-[1px] uppercase font-bold leading-tight">
+                            Podrás acceder a la plataforma y conocer más sobre tu postulación el
+                        </p>
+                        <h2 class="font-bebas text-7xl md:text-9xl text-black leading-none uppercase tracking-tighter">
+                            Próximo 13 de mayo
+                        </h2>
+                    </div>
+
+                    {{-- Footer del bloque --}}
+                    <div class="flex justify-between items-end mt-4">
+                        <div class="font-mono text-[11px] text-black/60 uppercase tracking-[2px]">
+                            Acceso // Consulta de resultados
+                        </div>
+                        {{-- Código de barras decorativo --}}
+                        <div class="flex gap-[2px]">
+                            @foreach(range(1, 10) as $i)
+                            <div class="w-[{{ rand(1, 4) }}px] h-8 bg-black"></div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
         {{-- CABECERA --}}
         <div class="mb-24 w-full"> {{-- Eliminamos max-w-4xl para que el buscador pueda expandirse si el padre lo permite --}}
             <div class="max-w-4xl mb-12">
@@ -163,117 +205,6 @@
                 <h1 class="font-bebas text-7xl md:text-9xl leading-[0.8] mb-0 uppercase tracking-tighter">
                     INSCRITOS
                 </h1>
-            </div>
-
-            <div class="max-w-8xl mx-auto space-y-4 mb-16" x-data="{ active: 1 }">
-
-                {{-- BLOQUE 1: LOS QUE DEBEN SUBSANAR (Abierto por defecto) --}}
-                <div class="border-2 border-brand-orange bg-brand-orange/5 overflow-hidden">
-                    {{-- Cabecera del Acordeón --}}
-                    <button @click="active = (active === 1 ? null : 1)"
-                        class="w-full flex flex-wrap items-center gap-4 p-6 text-left hover:bg-brand-orange/10 transition-colors">
-                        <span class="bg-brand-orange text-black font-bebas text-2xl px-4 py-1">PASO A PASO</span>
-                        <h2 class="font-bebas text-4xl text-brand-orange uppercase flex-1">Si debes subsanar</h2>
-                        <span class="text-brand-orange text-2xl transition-transform" :class="active === 1 ? 'rotate-180' : ''">▼</span>
-                    </button>
-
-                    {{-- Contenido del Acordeón --}}
-                    <div x-show="active === 1" x-collapse x-cloak>
-                        <div class="p-8 pt-0 space-y-6 font-mono text-xs md:text-sm text-white/90">
-                            <div class="flex flex-col gap-6">
-                                <div class="space-y-2">
-                                    <p class="text-brand-orange font-bold uppercase tracking-wider">¿Cómo hacerlo?</p>
-
-                                    <ul class="list-none space-y-3 border-l border-brand-orange/30 pl-4">
-                                        <li><span class="text-brand-orange font-semibold">01.</span> Descarga el anexo que debes subsanar.</li>
-                                        <li><span class="text-brand-orange font-semibold">02.</span> Diligencia nuevamente la misma información presentada en el anexo anterior.</li>
-                                        <li><span class="text-brand-orange font-semibold">03.</span> No alteres la información ya registrada.</li>
-                                        <li><span class="text-brand-orange font-semibold">04.</span> Corrige únicamente lo solicitado en la observación.</li>
-                                        <li><span class="text-brand-orange font-semibold">05.</span> Solo el documento subsanado. No envíes todo el paquete.</li>
-                                    </ul>
-                                </div>
-
-                                <div class="pl-4">
-                                    <p class="text-brand-orange/90 font-mono text-[11px] uppercase tracking-wider leading-relaxed bg-brand-orange/5 p-3 rounded-sm border border-brand-orange/10">
-                                        ⚠️ No modifiques información diferente a la señalada.
-                                        <span class="block mt-1">
-                                            Cualquier alteración de la información previamente presentada puede dar lugar a la eliminación de la propuesta.
-                                        </span>
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div class="bg-black/40 p-4 border border-white/10">
-                                <p class="text-brand-orange mb-2 font-bold">📧 ENVIAR LA SUBSANACIÓN A:</p>
-                                <p class="text-lg font-bebas tracking-widest bg-white/5 p-2 text-center text-white mb-2">
-                                    incentivos@actores.org.co
-                                </p>
-                                <p class="text-[10px] opacity-60 italic text-center uppercase">Solo se tendrá en cuenta la documentación enviada por el proponente desde el correo electrónico registrado ante la sociedad.</p>
-                            </div>
-
-                            <div class="space-y-2 pt-4 border-t border-white/10">
-                                <p class="font-bold text-white uppercase">Antes de enviar, verifica lo siguiente:</p>
-                                <div class="grid grid-cols-1 gap-1 text-[11px] opacity-80">
-                                    <p>✓ Que los enlaces funcionen correctamente.</p>
-                                    <p>✓ Que los enlaces no soliciten permisos de acceso.</p>
-                                    <p>✓ Si un enlace tiene contraseña, indícala en el anexo o en el correo.</p>
-                                    <p>✓ Que todos los campos del anexo estén diligenciados.</p>
-                                    <p>✓ Que las firmas estén incluidas.</p>
-                                    <p>✓ Que los números de documento sean legibles y estén en la sección de firma.</p>
-                                    <p>✓ Que la información sea coherente con lo presentado inicialmente.</p>
-                                </div>
-                            </div>
-
-                            <div class="bg-brand-orange text-black p-3 text-center">
-                                <p class="font-bebas text-xl uppercase">Plazo para recibir subsanaciones: 19 al 26 de Abril</p>
-                                <p class="font-mono text-[10px] font-bold">HASTA LAS 11:59 P. M.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                {{-- BLOQUE 2: LOS QUE ESTÁN EN REVISIÓN / ETAPA 2 (Cerrado por defecto) --}}
-                <div class="border-2 border-white/10 bg-white/[0.02] overflow-hidden">
-                    {{-- Cabecera del Acordeón --}}
-                    <button @click="active = (active === 2 ? null : 2)"
-                        class="w-full flex flex-wrap items-center gap-4 p-6 text-left hover:bg-white/5 transition-colors">
-                        <span class="bg-white/10 text-white font-bebas text-2xl px-4 py-1">REVISIÓN</span>
-                        <h2 class="font-bebas text-4xl text-white uppercase flex-1">Si NO tienes observaciones</h2>
-                        <span class="text-white/40 text-2xl transition-transform" :class="active === 2 ? 'rotate-180' : ''">▼</span>
-                    </button>
-
-                    {{-- Contenido del Acordeón --}}
-                    <div x-show="active === 2" x-collapse x-cloak>
-                        <div class="p-8 pt-0 space-y-6 font-mono text-xs md:text-sm text-white/60">
-                            <p>Haz caso omiso al proceso de subsanación y mantente atento a la publicación de resultados.</p>
-
-                            <div class="flex items-center gap-4 bg-white/5 p-4 border-l-4 border-white/20">
-                                <span class="text-3xl">🗓️</span>
-                                <div>
-                                    <p class="text-white font-bold">RESULTADOS FINALES ETAPA 1</p>
-                                    <p class="text-xl font-bebas text-white tracking-widest">11 DE MAYO, 2026</p>
-                                </div>
-                            </div>
-
-                            <div class="space-y-4 pt-4">
-                                <h3 class="font-bebas text-2xl text-white uppercase tracking-wider border-b border-white/10 pb-2">Próximo paso: Etapa 2</h3>
-                                <p class="leading-relaxed text-[11px]">
-                                    Prepara la documentación que ha estado disponible desde el 13 de marzo. No esperes al último minuto.
-                                </p>
-
-                                <div class="bg-white/10 p-6 text-center border-dashed border border-white/20">
-                                    <p class="text-white font-bebas text-2xl mb-1">DÍA ÚNICO DE CARGUE</p>
-                                    <p class="text-brand-orange font-bebas text-4xl leading-none mb-2">13 DE MAYO</p>
-                                    <p class="text-[10px] uppercase tracking-tighter">Plataforma habilitada 24 horas <br> (12:00 AM - 11:59 PM)</p>
-                                </div>
-                            </div>
-
-                            <p class="text-[10px] uppercase text-brand-orange font-bold text-center">
-                                ⚠️ No se recibirá documentación fuera de este plazo.
-                            </p>
-                        </div>
-                    </div>
-                </div>
             </div>
 
             {{-- BUSCADOR MEJORADO --}}
@@ -320,6 +251,8 @@
                 </div>
             </div>
         </div>
+
+
 
         {{-- CONTENEDOR DE LISTA DE PROYECTOS --}}
         <div class="flex flex-col gap-6">
@@ -418,19 +351,6 @@
                     cancelButtonText: 'CERRAR',
                     confirmButtonColor: '#ff6600',
                     cancelButtonColor: '#0f172a',
-
-                    // Agregamos el footer para la Etapa 2
-                    footer: `
-                    <div class="text-center pt-4 border-t border-slate-100">
-                        <p class="font-inter text-slate-500 text-sm">
-                            ¿Siguiente paso? 
-                            <a href="/#anexos" class="text-brand-orange font-bold hover:underline ml-1">
-                                Ve preparando la documentación de la ETAPA 2 AQUÍ →
-                            </a>
-                        </p>
-                    </div>
-                `,
-
                     customClass: {
                         popup: 'rounded-[2rem] border-4 border-slate-900 shadow-2xl',
                         title: 'font-bebas text-4xl tracking-tight text-slate-900',
