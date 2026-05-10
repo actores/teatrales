@@ -25,7 +25,7 @@
             <div class="top-bar"></div>
             <div class="content">
                 <div class="welcome-text">ETAPA TÉCNICA RECIBIDA</div>
-                <div class="user-name">{{ mb_strtoupper($proyecto->socio->name) }}</div>
+                <div class="user-name">{{ mb_strtoupper($proyecto->user->name) }}</div>
                 <div class="divider"></div>
                 <p class="info-text">
                     Tu proyecto <span style="color: #fff; font-weight: bold;">"{{ mb_strtoupper($proyecto->titulo) }}"</span> ha ingresado exitosamente a la <strong>Fase de Revisión Técnica</strong>. 

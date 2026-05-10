@@ -1818,7 +1818,45 @@
         </div>
     </footer>
 
+    {{-- PAYLOAD: Transportador de datos PHP a JS --}}
+    @if(session('success'))
+    <div id="swal-payload" data-message="{{ session('success') }}" style="display: none;"></div>
 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const payload = document.getElementById('swal-payload');
+
+            if (payload && payload.dataset.message) {
+                Swal.fire({
+                    title: '¡PROCESO COMPLETADO!',
+                    text: payload.dataset.message,
+                    icon: 'success',
+                    background: '#080808', // Fondo oscuro premium
+                    color: '#ffffff',
+                    confirmButtonColor: '#ff6600',
+                    confirmButtonText: 'FINALIZAR SESIÓN',
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    customClass: {
+                        popup: 'border-2 border-brand-orange shadow-[0_0_20px_rgba(255,102,0,0.2)]',
+                        title: 'font-bebas text-4xl tracking-widest',
+                        confirmButton: 'font-bebas tracking-widest px-10'
+                    }
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Redirección al logout manual
+                        window.location.href = "{{ route('logout.manual') }}";
+                    }
+                });
+
+                // Limpiamos el historial para que no se repita al dar atrás
+                history.replaceState(null, null, window.location.href);
+            }
+        });
+    </script>
+    @endif
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {

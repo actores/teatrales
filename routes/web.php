@@ -23,12 +23,24 @@ use App\Livewire\Admin\{
     Convocatorias\RevisarProyecto, 
     ConvocatoriaConfig
 };
+use Illuminate\Support\Facades\Auth;
 
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
 */
+Route::get('/logout-manual', function () {
+    Auth::logout();
+    request()->session()->invalidate();
+    request()->session()->regenerateToken();
+    return redirect('/');
+})->name('logout.manual');
+
+Route::get('/test-modal', function () {
+    return redirect('/')->with('success', '¡TEST DE MODAL EXITOSO! Si ves esto, el código está bien.');
+});
+
 
 // --- 1. RUTAS PÚBLICAS ---
 Route::view('/', 'welcome');

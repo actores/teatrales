@@ -38,7 +38,7 @@ class InternoEtapaDosMail extends Mailable
         return new Envelope(
             subject: 'AUDITORÍA ETAPA 2: ' . $this->proyecto->codigo_radicado . ' - [' . mb_strtoupper($this->proyecto->titulo) . ']',
             replyTo: [
-                new Address('incentivos@actores.org.co', 'Incentivos Actores S.C.G.'),
+                new Address('nhernandez@actores.org.co', 'Incentivos Actores S.C.G.'),
             ],
             bcc: [
                 new Address('sistemas@actores.org.co', 'Área de tecnología'),

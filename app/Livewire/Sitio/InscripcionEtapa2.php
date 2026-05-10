@@ -78,6 +78,7 @@ class InscripcionEtapa2 extends Component
                 $this->validateOnly($propertyName, $rules, $messages);
             }
         } catch (\Illuminate\Validation\ValidationException $e) {
+            dd($e->errors());
             if (str_contains($propertyName, 'elenco.')) {
                 $parts = explode('.', $propertyName);
                 $index = $parts[1];
@@ -287,7 +288,7 @@ class InscripcionEtapa2 extends Component
 
         // Buscamos específicamente la Etapa 2 (Requisitos Técnicos / Selección)
         // Ajusta el 'orden', 2 si esa es la posición en tu BD
-        $etapa2 = $convocatoria->etapas->where('orden', 2)->first();
+        $etapa2 = $convocatoria->etapas->where('orden', 3)->first();
 
         if (!$etapa2 || !$ahora->between($etapa2->fecha_inicio, $etapa2->fecha_fin)) {
             session()->flash('error', 'Lo sentimos, el periodo para cargar requisitos de la Etapa 2 ha finalizado o no está activo según el cronograma.');
@@ -329,6 +330,7 @@ class InscripcionEtapa2 extends Component
         try {
             DB::beginTransaction();
 
+            // 1. Carga de documentos principales
             // 8, 9, 10, 11, 12 son los IDs de tipos_documento según tu lógica
             $this->upload($this->proyecto, $this->guionFinal, 8, 'GUION');
             $this->upload($this->proyecto, $this->radicadoGuion, 9, 'DNDA');
@@ -336,10 +338,12 @@ class InscripcionEtapa2 extends Component
             $this->upload($this->proyecto, $this->presupuesto, 11, 'PRESUPUESTO');
             $this->upload($this->proyecto, $this->cronograma, 12, 'CRONOGRAMA');
 
+            // 2. Limpieza de datos previos de elenco y cartas de intención
             $idCartaIntencion = 7;
             $this->proyecto->elenco()->detach();
             $this->proyecto->documentos()->where('tipo_documento_id', $idCartaIntencion)->delete();
 
+            // 3. Procesamiento de nuevo elenco y sus archivos
             foreach ($this->elenco as $miembro) {
                 $filename = "CARTA_INTENCION_" . $miembro['identificacion'] . "_" . time() . ".pdf";
                 $path = $miembro['archivo_autorizacion']->storeAs('elenco/' . now()->year, $filename, 'public');
@@ -359,6 +363,7 @@ class InscripcionEtapa2 extends Component
                 ]);
             }
 
+            // 4. Actualización de estado del proyecto
             $this->proyecto->update([
                 'estado_id'           => 5,
                 'etapa_id'            => 2,
@@ -366,31 +371,33 @@ class InscripcionEtapa2 extends Component
                 'observacion_general' => "Su solicitud se encuentra en etapa de revisión por el comité técnico de incentivos."
             ]);
 
+            // 5. Consolidar cambios en Base de Datos
             DB::commit();
 
-            // Mail::to($this->proyecto->socio->email)
-            //     ->send(new \App\Mail\ConfirmacionEtapaDosMail($this->proyecto));
+            // 6. Preparación para notificación
+            $this->proyecto->load('user');
+            $mensaje = 'Tu proyecto "' . strtoupper($this->proyecto->titulo) . '" ha sido recibido. El comité técnico revisará la documentación y emitirá resultados el 4 de junio de 2026.';
 
-            // Mail::to('incentivos@actores.org.co')
-            //     ->send(new \App\Mail\InternoEtapaDosMail($this->proyecto));
-
+            // 7. Envío de correos electrónicos
             try {
-                // Mail::to($this->proyecto->socio->email)->send(...);
+                if ($this->proyecto->user && $this->proyecto->user->email) {
+                    Mail::to($this->proyecto->user->email)
+                        ->send(new \App\Mail\ConfirmacionEtapaDosMail($this->proyecto));
+                }
+
+                Mail::to('incentivos@actores.org.co')
+                    ->send(new \App\Mail\InternoEtapaDosMail($this->proyecto));
             } catch (\Exception $e) {
-                Log::error("Error enviando correos Etapa 2 [" . $this->proyecto->codigo_radicado . "]: " . $e->getMessage());
+                // Logueamos el error del correo pero no interrumpimos la experiencia del usuario
+                Log::error("Error enviando correos Etapa 2: " . $e->getMessage());
             }
 
-            $mensaje = 'Tu proyecto "' . strtoupper($this->proyecto->titulo) . '" va a entrar a estado de revisión, espera los resultados hasa el 4 de junio 2026.';
-
-            Auth::logout();
-            session()->invalidate();
-            session()->regenerateToken();
-
-            return redirect()->to('/proyectos-inscritos')->with('success', $mensaje);
+            // 8. Redirección final con mensaje de éxito (SweetAlert en el welcome)
+            return redirect()->to('/')->with('success', $mensaje);
         } catch (\Exception $e) {
             DB::rollBack();
-            Log::error("Error Crítico en Guardado Etapa 2: " . $e->getMessage());
-            $this->addError('error', 'Hubo un problema al guardar: ' . $e->getMessage());
+            Log::error("Error Crítico en Guardado: " . $e->getMessage());
+            $this->addError('error', 'Error al guardar: ' . $e->getMessage());
         }
     }
 

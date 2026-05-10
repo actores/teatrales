@@ -123,7 +123,7 @@
                     </tr>
                     <tr>
                         <td class="label">Proponente:</td>
-                        <td class="value">{{ mb_strtoupper($proyecto->socio->name) }}</td>
+                        <td class="value">{{ mb_strtoupper($proyecto->user->name) }}</td>
                     </tr>
                     <tr>
                         <td class="label">Fecha Reporte:</td>
