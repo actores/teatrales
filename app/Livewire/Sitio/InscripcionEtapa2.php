@@ -376,7 +376,7 @@ class InscripcionEtapa2 extends Component
 
             // 6. Preparación para notificación
             $this->proyecto->load('user');
-            $mensaje = 'Tu proyecto "' . strtoupper($this->proyecto->titulo) . '" ha sido recibido. El comité técnico revisará la documentación y emitirá resultados el 4 de junio de 2026.';
+            $mensaje = 'Tu proyecto "' . strtoupper($this->proyecto->titulo) . '" va a entrar a estado de revisión; espera los resultados hasta el 4 de junio de 2026.';
 
             // 7. Envío de correos electrónicos
             try {
