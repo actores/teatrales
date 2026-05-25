@@ -13,43 +13,12 @@
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600;700;800;900&display=swap"
         rel="stylesheet">
 
-    <!-- Tailwind CDN (temporal; en producción Laravel será build con Vite) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <!-- Alpine.js -->
     <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/focus@3.x.x/dist/cdn.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        ink: '#050207',
-                        night: '#12081a',
-                        deep: '#1e0d2b',
-                        plum: '#3b1a54',
-                        velvet: '#642D8E',
-                        gold: '#FDBE12',
-                        'gold-lt': '#D4DF2F',
-                        'gold-dim': '#b88a0d',
-                        cream: '#ffffff',
-                        'cream-dim': '#e0e0e0',
-                        red: '#ED3E2A',
-                        sage: '#1EA69C',
-                        'sage-lt': '#3ecfc3',
-                        rust: '#EB128A',
-                    },
-                    fontFamily: {
-                        display: ['"Playfair Display"', 'serif'],
-                        serif: ['"Cormorant Garamond"', 'serif'],
-                        mono: ['"DM Mono"', 'monospace'],
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                },
-            },
-        };
-    </script>
+
 
     <!-- CSS mínimo: solo lo que Tailwind no expresa con elegancia -->
     <style>
@@ -313,20 +282,17 @@
         <div class="w-0 h-px bg-gold-lt anim-expand-line"></div>
     </div>
 
-    <!-- ══════════════════════════════════════════════════
-       NAV
-       ══════════════════════════════════════════════════ -->
-    <nav :class="scrolled ? 'bg-ink/95 shadow-2xl border-b border-gold/10 backdrop-blur-md' : 'bg-transparent'"
-        class="fixed top-0 inset-x-0 z-[2000] transition-all duration-500">
-        <div :class="scrolled ? 'h-16' : 'h-24'"
-            class="max-w-[1440px] mx-auto px-6 md:px-10 flex items-center justify-between transition-all duration-500">
+    <nav :class="scrolled ? 'bg-ink/95 shadow-2xl border-white/5 backdrop-blur-md' : 'bg-transparent border-transparent'"
+        class="fixed top-0 inset-x-0 z-[2000] border-b transition-all duration-500 ease-out">
+
+        <div :class="scrolled ? 'py-4' : 'py-7 md:py-9'"
+            class="max-w-[1440px] mx-auto px-6 md:px-10 flex items-center justify-between transition-all duration-500 ease-out">
 
             <a href="#inicio" class="relative z-[2100] group">
                 <img src="logo_actores.svg" alt="Actores S.C.G."
-                    class="h-12 w-auto transition-all duration-500 group-hover:brightness-125 group-hover:scale-105">
+                    class="h-10 md:h-12 w-auto transition-all duration-500 group-hover:brightness-125 group-hover:scale-103">
             </a>
 
-            <!-- Links desktop -->
             <ul class="hidden lg:flex items-center gap-10">
                 <template x-for="link in navLinks" :key="link.href">
                     <li>
@@ -337,31 +303,27 @@
                 </template>
                 <li>
                     <a href="#postulate"
-                        class="px-8 py-3 border border-gold/30 text-gold font-display italic hover:bg-gold hover:text-black transition-all duration-500 rounded-[2px]">
+                        class="px-8 py-3.5 border border-gold/30 text-gold font-display italic hover:bg-gold hover:text-black transition-all duration-500 rounded-[2px]">
                         Postularme
                     </a>
                 </li>
             </ul>
 
-            <!-- Hamburguesa móvil -->
             <button @click="menuOpen = !menuOpen" :aria-expanded="menuOpen" aria-controls="mobile-menu"
                 aria-label="Abrir menú" class="lg:hidden flex flex-col gap-2 items-end relative z-[2100] p-2">
-                <span class="w-8 h-px bg-white transition-all duration-300"
-                    :class="menuOpen && 'rotate-45 translate-y-[5px]'"></span>
+                <span class="w-8 h-px bg-white transition-all duration-300 transform origin-center"
+                    :class="menuOpen && 'rotate-45 translate-y-[4.5px]'"></span>
                 <span class="w-5 h-px bg-gold transition-all duration-300"
                     :class="menuOpen ? 'opacity-0' : 'opacity-100'"></span>
-                <span class="w-8 h-px bg-white transition-all duration-300"
-                    :class="menuOpen && '-rotate-45 -translate-y-[5px]'"></span>
+                <span class="w-8 h-px bg-white transition-all duration-300 transform origin-center"
+                    :class="menuOpen && '-rotate-45 -translate-y-[4.5px]'"></span>
             </button>
         </div>
 
-        <!-- Menú móvil -->
         <div id="mobile-menu" x-show="menuOpen" x-transition.opacity.duration.500ms x-trap="menuOpen"
             class="fixed inset-0 h-screen w-screen bg-[#0a060e] flex flex-col items-center justify-center z-[2050]"
             style="display: none;">
-            <div
-                class="absolute inset-0 bg-[radial-gradient(circle_at_center,_#1a0f25_0%,_transparent_100%)] opacity-50">
-            </div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_#1a0f25_0%,_transparent_100%)] opacity-50"></div>
             <nav class="flex flex-col items-center gap-6 relative z-10 w-full px-6 text-center">
                 <span class="font-display italic text-gold text-xl mb-2 opacity-50">Explorar Convocatoria</span>
                 <template x-for="link in navLinks" :key="link.href">
@@ -377,67 +339,61 @@
         </div>
     </nav>
 
-    <!-- ══════════════════════════════════════════════════
-       HERO
-       ══════════════════════════════════════════════════ -->
     <section id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-ink py-20">
 
-        <!-- Fondo -->
-        <div class="absolute inset-0 z-0">
-            <div class="absolute inset-0 bg-gradient-to-b from-ink via-transparent to-night z-10"></div>
-            <img src="./image.png" alt=""
-                class="w-full h-full object-cover opacity-30 transition-transform duration-[3000ms] ease-out"
-                :class="loading ? 'scale-110' : (heroLoaded ? 'scale-100 bg-zoom' : 'scale-100')" loading="eager">
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-b from-ink via-ink/50 to-night z-10"></div>
+
+            <img src="{{ asset('resources/imagenes/hero_teatrales.webp') }}" alt="Incentivos Teatrales"
+                class="w-full h-full object-cover opacity-25 transition-all duration-[4500ms] ease-out transform"
+                :class="heroLoaded ? 'scale-100 blur-0' : 'scale-110 blur-[2px]'"
+                loading="eager">
         </div>
 
-        <!-- Contenido -->
-        <div class="relative z-20 w-full max-w-[1200px] px-6 text-center transition-opacity duration-1000"
-            :class="heroLoaded ? 'opacity-100' : 'opacity-0'">
+        <!-- CONTENEDOR CON SUPER PAUSA: 2.5 segundos de espera -->
+        <div class="relative z-20 w-full max-w-[1200px] px-6 text-center pt-32 md:pt-40 transition-opacity duration-1000"
+            :class="heroLoaded ? 'opacity-100' : 'opacity-0'"
+            style="transition-delay: 2500ms;">
 
-            <div class="anim-fade-up" style="animation-delay: 200ms;">
-                <span
-                    class="inline-block px-4 py-1 border border-gold-lt/20 text-gold-lt text-[10px] sm:text-xs uppercase tracking-[0.4em] mb-12 rounded-[2px] bg-gold-lt/5 font-sans font-bold">
-                    Participa en nuestra convocatoria de
+            <!-- 1. Píldora de introducción: Impacto tipo "Ticket" Unificado -->
+            <div class="anim-fade-up" style="animation-delay: 3300ms;">
+                <span class="inline-block text-gold-lt text-xs uppercase tracking-[0.45em] mb-8 font-sans font-bold opacity-90 border border-gold-lt/20 px-4 py-1.5 bg-gold-lt/[0.02]">
+                    Convocatoria Oficial
                 </span>
             </div>
-
-            {{-- LOGO PRINCIPAL: ESCALADO PERFECTO CON ANIMACIÓN --}}
-            <div class="flex justify-center items-center w-full mb-12 md:mb-16 2xl:mb-24 anim-fade-up"
-                style="animation-delay: 400ms;">
-
-                {{-- Móvil: No más de 220px para no empujar todo --}}
-                <img src="{{ asset('resources/imagenes/logo_incentivos_m.svg') }}"
-                    class="block md:hidden w-full max-w-[220px] h-auto drop-shadow-[0_0_30px_rgba(212,223,47,0.15)]"
-                    alt="Logotipo Incentivos Teatrales">
-
-                {{-- Desktop: Escalado por Viewport para no cortar --}}
+            <!-- 2. Logo Unificado: Toma el 85% del ancho del celular (Impacto Masivo) -->
+            <div class="flex justify-center items-center w-full mb-12 md:mb-14 anim-fade-up"
+                style="animation-delay: 3600ms;">
                 <img src="{{ asset('resources/imagenes/logo_incentivos.svg') }}"
-                    class="hidden md:block w-full max-w-[400px] lg:max-w-[550px] 2xl:max-w-[850px] h-auto object-contain drop-shadow-[0_0_40px_rgba(212,223,47,0.15)]"
+                    class="w-[85vw] sm:w-full sm:max-w-[420px] md:max-w-[480px] lg:max-w-[580px] 2xl:max-w-[720px] h-auto object-contain filter drop-shadow-[0_0_40px_rgba(212,223,47,0.20)]"
                     alt="Logotipo Incentivos Teatrales">
-
             </div>
 
-            <h1 class="font-display font-black text-[clamp(2.5rem,7vw,5.5rem)] leading-[1.05] tracking-tight text-white mb-8 anim-fade-up"
-                style="animation-delay: 600ms;">
-                Tu obra merece <br class="hidden sm:block">
-                <em class="italic text-gold-lt">el escenario.</em>
+            <!-- 3. Título con escala dramática e independiente para celular -->
+            <h1 class="font-display font-light text-[2.2rem] sm:text-[clamp(1.8rem,4vw,3rem)] leading-[1.1] sm:leading-[1.15] tracking-wide text-white/90 mb-6 max-w-3xl mx-auto anim-fade-up" style="animation-delay: 3900ms;">
+                <span class="text-white/70 block sm:inline text-[1.8rem] sm:text-inherit mb-1 sm:mb-0">Tu obra merece</span>
+                <!-- QUITAMOS 'sm:text-inherit' PARA QUE EL VERDE SEA PERMANENTE -->
+                <em class="italic font-normal text-gold-lt block sm:inline text-[2.6rem] tracking-normal">el escenario.</em>
             </h1>
 
-            <p class="font-sans text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-12 font-light leading-relaxed anim-fade-up"
-                style="animation-delay: 800ms;">
-                Postula tu proyecto escénico y conviértelo en una
-                <span class="text-white border-b border-gold/30">obra viva</span>.
+            <!-- 4. Párrafo original intacto -->
+            <p class="font-sans text-base md:text-lg text-white/50 max-w-xl mx-auto mb-16 font-light leading-relaxed anim-fade-up"
+                style="animation-delay: 4100ms;">
+                Postula tu proyecto escénico y conviértelo en una <span class="text-white border-b border-gold/20">obra viva</span>.
             </p>
 
-            <h3 class="font-sans text-xs sm:text-sm uppercase tracking-[0.3em] text-white/50 mb-6 anim-fade-up text-center font-semibold"
-                style="animation-delay: 200ms;">
+            <!-- 5. Cierre y Botón Original Premium -->
+            <div class="h-px w-12 bg-white/10 mx-auto mb-8 anim-fade-up" style="animation-delay: 4300ms;"></div>
+
+            <h3 class="font-sans text-[10px] sm:text-xs uppercase tracking-[0.25em] text-white/40 mb-5 anim-fade-up text-center font-medium"
+                style="animation-delay: 4400ms;">
                 Conoce las condiciones de participación
             </h3>
 
-            <div class="flex justify-center anim-fade-up" style="animation-delay: 400ms;">
-                <a href="#"
-                    class="inline-block bg-gold text-ink px-10 py-4 text-base font-sans uppercase tracking-wider font-bold rounded-[2px] transition-all duration-300 hover:bg-gold-lt hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(201,150,58,0.3)]">
-                    Descargar aquí
+            <div class="flex justify-center anim-fade-up" style="animation-delay: 4500ms;">
+                <a href="#condiciones"
+                    class="inline-block bg-gold text-ink px-10 py-4 text-xs font-mono uppercase tracking-[0.15em] font-bold rounded-[2px] transition-all duration-300 hover:bg-gold-lt hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(201,150,58,0.25)]">
+                    Descargar aquí ↓
                 </a>
             </div>
         </div>
@@ -630,27 +586,28 @@
 
         <div class="max-w-[1080px] mx-auto px-8 py-24 relative z-10">
             <div class="reveal text-center mb-12">
-                <h2 class="font-display font-black text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.02] text-white mb-5">
-                    Cronograma <em class="italic text-gold-lt">general</em>
+                <h2 class="font-display font-light text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.02] text-white mb-5">
+                    Cronograma <em class="italic font-normal text-gold-lt">general</em>
                 </h2>
             </div>
 
             <div class="w-full max-w-6xl mx-auto px-4">
                 <div class="divide-y divide-white/[0.06] border-y border-white/[0.06]">
                     <template x-for="(item, i) in calendario" :key="i">
-                        <div
-                            class="grid grid-cols-1 md:grid-cols-12 gap-6 py-6 px-4 hover:bg-white/[0.01] transition-all duration-300 items-start group">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 py-6 px-4 hover:bg-white/[0.01] transition-all duration-300 items-start group">
 
-                            <div
-                                class="md:col-span-2 flex md:flex-col items-center justify-start md:text-center gap-4 md:gap-2 pt-1">
+                            <!-- COLUMNA INDICADORA (Fase / Etapa) -->
+                            <div class="md:col-span-2 flex md:flex-col items-center justify-start md:text-center gap-4 md:gap-2 pt-1">
                                 <div class="w-10 h-10 flex-none rounded-full flex items-center justify-center font-serif text-xs font-semibold italic border bg-night transition-transform duration-300 group-hover:scale-105"
                                     :style="`border-color: ${item.color}; color: ${item.color}`" x-text="item.roman">
                                 </div>
-                                <span
-                                    class="font-mono text-[10px] text-white/40 uppercase tracking-[2px] font-medium block"
-                                    x-text="'Etapa ' + item.roman"></span>
+                                <!-- Cambiado para que sea dinámico basado en si es Etapa o Hito Especial -->
+                                <span class="font-mono text-[10px] text-white/40 uppercase tracking-[2px] font-medium block"
+                                    x-text="item.roman === '★' ? 'Evento' : 'Fase ' + item.roman">
+                                </span>
                             </div>
 
+                            <!-- COLUMNA TEXTOS (Actividad y Descripción) -->
                             <div class="md:col-span-6 space-y-1">
                                 <div class="font-display text-lg italic text-cream leading-snug group-hover:text-gold-lt transition-colors duration-300"
                                     x-text="item.etapa"></div>
@@ -658,13 +615,13 @@
                                     x-text="item.detail"></div>
                             </div>
 
+                            <!-- COLUMNA FECHAS (Plazos y Horas) -->
                             <div class="md:col-span-4 md:text-right flex flex-col md:items-end justify-start pt-1">
                                 <div class="font-mono text-[0.75rem] tracking-[0.12em] uppercase text-gold font-semibold"
                                     x-text="item.date"></div>
 
                                 <template x-if="item.duration">
-                                    <span
-                                        class="inline-block font-mono text-[0.55rem] tracking-[0.15em] uppercase px-2 py-1 rounded-[2px] bg-gold/10 text-gold mt-2 border border-gold/20"
+                                    <span class="inline-block font-mono text-[0.55rem] tracking-[0.15em] uppercase px-2 py-1 rounded-[2px] bg-gold/10 text-gold mt-2 border border-gold/20"
                                         x-text="item.duration"></span>
                                 </template>
                             </div>
@@ -694,52 +651,77 @@
                 </p>
             </div>
 
-            <div class="prep-line grid grid-cols-2 md:grid-cols-5 gap-y-8">
+            <div class="prep-line w-full flex flex-wrap justify-center md:grid md:grid-cols-4 gap-y-8 max-w-4xl mx-auto">
                 <template x-for="(step, i) in preparate" :key="i">
-                    <button @click="active = i" class="px-4 text-center group" :aria-pressed="active === i">
+                    <button @click="active = i" class="w-1/2 md:w-full px-4 text-center group flex flex-col items-center" :aria-pressed="active === i">
+
                         <div class="w-[52px] h-[52px] flex-none mx-auto mb-4 rounded-full flex items-center justify-center font-serif text-base font-semibold italic border-[1.5px] bg-plum relative z-10 transition-all duration-300 group-hover:scale-110"
                             :class="active === i && 'scale-110'"
                             :style="active === i ?
-                                `background: ${step.color}; color: ${step.textOnColor}; border-color: ${step.color}` :
-                                `border-color: ${step.color}; color: ${step.color}`"
+                    `background: ${step.color}; color: ${step.textOnColor}; border-color: ${step.color}` :
+                    `border-color: ${step.color}; color: ${step.color}`"
                             x-text="step.roman"></div>
-                        <div class="font-display text-[0.85rem] italic leading-tight transition-colors duration-300"
+
+                        <div class="font-display text-[0.85rem] italic leading-tight transition-colors duration-300 max-w-[160px] mx-auto"
                             :class="active === i ? 'text-cream' : 'text-cream/50 group-hover:text-cream'"
                             x-text="step.name"></div>
                     </button>
                 </template>
             </div>
 
-            <!-- Panel -->
             <div class="mt-12 border border-white/[0.06] rounded overflow-hidden">
                 <template x-for="(step, i) in preparate" :key="i">
                     <div x-show="active === i" x-transition.opacity.duration.400ms
-                        class="grid md:grid-cols-2 gap-12 p-10">
+                        class="grid md:grid-cols-2 gap-12 p-10 min-h-[380px]">
+
                         <div>
                             <div class="font-display text-2xl italic text-cream mb-2"
-                                x-text="`Etapa ${step.roman} — ${step.name}`"></div>
+                                x-text="i === 0 ? 'INSCRIPCIÓN Y VERIFICACIÓN INICIAL' : `Etapa ${step.roman} — ${step.name}`"></div>
                             <div class="font-mono text-xs tracking-[0.2em] uppercase text-gold mb-5"
                                 x-text="step.time"></div>
                             <p class="text-base font-light leading-[1.85] text-cream/60" x-text="step.desc"></p>
-                            <div
-                                class="bg-gold/10 border border-gold/20 rounded-[2px] p-5 mt-5 text-sm italic text-gold/85 leading-[1.6]">
+                            <div class="bg-gold/10 border border-gold/20 rounded-[2px] p-5 mt-5 text-sm italic text-gold/85 leading-[1.6]">
                                 <strong class="not-italic text-gold" x-text="step.alert.title"></strong>
                                 <span x-text="' ' + step.alert.body"></span>
                             </div>
                         </div>
+
                         <div>
                             <h4 class="font-mono text-[0.62rem] tracking-[0.2em] uppercase text-white/15 mb-4"
                                 x-text="step.docsTitle"></h4>
                             <ul>
-                                <template x-for="doc in step.docs" :key="doc">
-                                    <li
-                                        class="flex items-start gap-3 py-2.5 border-b border-white/5 text-[0.95rem] font-light text-cream/70 leading-[1.5]">
-                                        <span class="text-gold font-mono text-xs mt-1 flex-none">→</span>
-                                        <span x-text="doc"></span>
+                                <template x-for="doc in step.docs" :key="doc.label">
+                                    <li class="py-2.5 border-b border-white/5 text-[0.95rem] font-light text-cream/70 leading-[1.5]">
+
+                                        <template x-if="doc.note">
+                                            <div class="w-full">
+                                                <div class="flex items-start gap-3">
+                                                    <span class="text-gold font-mono text-xs mt-1 flex-none">→</span>
+                                                    <strong class="font-medium text-cream/90" x-text="doc.label"></strong>
+                                                </div>
+                                                <p class="text-xs text-cream/50 font-light mt-1 pl-5 leading-normal" x-text="doc.note"></p>
+                                            </div>
+                                        </template>
+
+                                        <template x-if="!doc.note">
+                                            <div class="flex items-center justify-between gap-4 w-full">
+                                                <div class="flex items-start gap-3">
+                                                    <span class="text-gold font-mono text-xs mt-1 flex-none">→</span>
+                                                    <span x-text="doc.label"></span>
+                                                </div>
+                                                <template x-if="doc.url">
+                                                    <a :href="doc.url" download class="flex-none text-[0.65rem] font-mono uppercase tracking-wider text-gold hover:text-white border border-gold/30 hover:border-white/50 px-2 py-0.5 rounded transition-colors duration-200 bg-gold/5 hover:bg-transparent">
+                                                        Descargar ↓
+                                                    </a>
+                                                </template>
+                                            </div>
+                                        </template>
+
                                     </li>
                                 </template>
                             </ul>
                         </div>
+
                     </div>
                 </template>
             </div>
@@ -756,50 +738,81 @@
 
         <div class="max-w-[1080px] mx-auto px-8 py-24 relative z-10">
             <div class="reveal text-center mb-12">
-                <span class="font-mono text-xs tracking-[0.3em] uppercase text-sage-lt block mb-4">Causales de
-                    exclusión</span>
                 <h2 class="font-display font-black text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.02] text-white mb-5">
-                    Lo que puede<br><em class="italic text-gold-lt">dejar afuera</em>
+                    Causales de<br><em class="italic text-gold-lt">exclusión</em>
                 </h2>
                 <p class="text-lg italic font-light text-cream/60 leading-[1.8] mx-auto max-w-[540px]">
-                    Conocer las causales con anticipación es la mejor forma de evitarlas.
+                    Serán excluidos de la convocatoria los proyectos que incurran en cualquiera de las siguientes situaciones:
                 </p>
             </div>
 
             <div class="grid md:grid-cols-2 gap-16 reveal">
-                <div>
-                    <h3 class="font-display text-xl italic text-cream pb-3 mb-5 border-b border-white/[0.06]">Causales
-                        automáticas</h3>
-                    <ul>
-                        <template x-for="item in exclusion.automatic" :key="item">
-                            <li
-                                class="flex gap-3 py-3 border-b border-white/5 text-[0.95rem] font-light text-cream/60 leading-[1.6]">
-                                <span
-                                    class="w-5 h-5 mt-0.5 flex-none rounded-full flex items-center justify-center text-[0.65rem] bg-[rgba(122,30,30,0.3)] text-[#e07070]">✕</span>
-                                <span x-text="item"></span>
-                            </li>
-                        </template>
-                    </ul>
+                <div class="flex flex-col gap-12">
+                    <div>
+                        <h3 class="font-display text-xl italic text-cream pb-3 mb-5 border-b border-white/[0.06] uppercase tracking-wide">
+                            El Proponente
+                        </h3>
+                        <ul>
+                            <template x-for="item in exclusion.proponente" :key="item">
+                                <li class="flex gap-3 py-3 border-b border-white/5 text-[0.95rem] font-light text-cream/60 leading-[1.6]">
+                                    <span class="w-5 h-5 mt-0.5 flex-none rounded-full flex items-center justify-center text-[0.65rem] bg-[rgba(122,30,30,0.3)] text-[#e07070]">✕</span>
+                                    <span x-text="item"></span>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="font-display text-xl italic text-cream pb-3 mb-5 border-b border-white/[0.06] uppercase tracking-wide">
+                            El Director
+                        </h3>
+                        <ul>
+                            <template x-for="item in exclusion.director" :key="item">
+                                <li class="flex gap-3 py-3 border-b border-white/5 text-[0.95rem] font-light text-cream/60 leading-[1.6]">
+                                    <span class="w-5 h-5 mt-0.5 flex-none rounded-full flex items-center justify-center text-[0.65rem] bg-[rgba(122,30,30,0.3)] text-[#e07070]">✕</span>
+                                    <span x-text="item"></span>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
                 </div>
-                <div>
-                    <h3 class="font-display text-xl italic text-cream pb-3 mb-5 border-b border-white/[0.06]">Causales
-                        evaluativas</h3>
-                    <ul>
-                        <template x-for="item in exclusion.evaluative" :key="item">
-                            <li
-                                class="flex gap-3 py-3 border-b border-white/5 text-[0.95rem] font-light text-cream/60 leading-[1.6]">
-                                <span
-                                    class="w-5 h-5 mt-0.5 flex-none rounded-full flex items-center justify-center text-[0.65rem] bg-gold/15 text-gold">!</span>
-                                <span x-text="item"></span>
-                            </li>
-                        </template>
-                    </ul>
-                    <p
-                        class="mt-8 text-[0.9rem] italic font-light text-cream/35 leading-[1.7] border-l-2 border-gold/20 pl-4">
-                        Las causales evaluativas pueden dar lugar a una devolución y oportunidad de subsanación, según
-                        criterio del jurado. Las causales automáticas son definitivas.
-                    </p>
+
+                <div class="flex flex-col gap-12">
+                    <div>
+                        <h3 class="font-display text-xl italic text-cream pb-3 mb-5 border-b border-white/[0.06] uppercase tracking-wide">
+                            Documentación
+                        </h3>
+                        <ul>
+                            <template x-for="item in exclusion.documentacion" :key="item">
+                                <li class="flex gap-3 py-3 border-b border-white/5 text-[0.95rem] font-light text-cream/60 leading-[1.6]">
+                                    <span class="w-5 h-5 mt-0.5 flex-none rounded-full flex items-center justify-center text-[0.65rem] bg-[rgba(122,30,30,0.3)] text-[#e07070]">✕</span>
+                                    <span x-text="item"></span>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="font-display text-xl italic text-cream pb-3 mb-5 border-b border-white/[0.06] uppercase tracking-wide">
+                            El Elenco
+                        </h3>
+                        <ul>
+                            <template x-for="item in exclusion.elenco" :key="item">
+                                <li class="flex gap-3 py-3 border-b border-white/5 text-[0.95rem] font-light text-cream/60 leading-[1.6]">
+                                    <span class="w-5 h-5 mt-0.5 flex-none rounded-full flex items-center justify-center text-[0.65rem] bg-[rgba(122,30,30,0.3)] text-[#e07070]">✕</span>
+                                    <span x-text="item"></span>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
                 </div>
+            </div>
+            <!-- NOTA ACLARATORIA -->
+            <div class="mt-16 pt-6 border-t border-white/[0.06] reveal">
+                <p class="text-[0.9rem] italic font-light text-cream/40 leading-[1.7] border-l-2 border-gold-lt/30 pl-4 max-w-[800px]">
+                    <strong class="not-italic font-medium text-gold-lt">Nota aclaratoria:</strong>
+                    Estas son algunas de las situaciones más comunes. Para conocer la totalidad de las causales, consulta el documento oficial de la convocatoria, literal 14 “Causales de exclusión” (pág. 21).
+                </p>
             </div>
         </div>
     </section>
@@ -818,23 +831,21 @@
 
         <div class="max-w-[1080px] mx-auto px-8 py-28 relative z-10 grid lg:grid-cols-[1.2fr_1fr] gap-20 items-center">
             <div class="reveal">
-                <span class="font-mono text-xs tracking-[0.3em] uppercase text-sage-lt block mb-4">Postulate
-                    ahora</span>
                 <h2 class="font-display font-black text-[clamp(2.5rem,5vw,4rem)] leading-[1.02] text-white mb-5">
                     El escenario<br><em class="italic text-gold-lt">te espera.</em>
                 </h2>
                 <p class="text-lg font-light leading-[1.85] text-cream/60 my-6">
-                    Accedé al portal oficial de incentivos para gestionar tu postulación de forma integral.
-                    El sistema permite guardar tus avances y retomar el proceso en cualquier momento antes del cierre.
+                    Ingresá a la plataforma oficial de incentivos, cargá tu propuesta y continuá tu postulación a tu ritmo antes del cierre de la convocatoria.
                 </p>
-                <div class="flex flex-wrap gap-4">
+
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4 w-full">
                     <a href="{{ route('validar-socio') }}"
-                        class="inline-block bg-gold text-ink px-10 py-4 font-display font-bold rounded-[2px] hover:bg-gold-lt hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(201,150,58,0.3)] transition-all duration-300">
+                        class="w-full sm:w-auto text-center inline-block bg-gold text-ink px-8 py-4 font-display font-bold rounded-[2px] whitespace-nowrap hover:bg-gold-lt hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(201,150,58,0.2)] transition-all duration-300">
                         Ingresar al portal
                     </a>
                     <a href="#condiciones"
-                        class="bg-transparent text-cream border border-cream/20 px-8 py-4 font-mono text-xs tracking-[0.12em] uppercase rounded-[2px] hover:border-gold hover:text-gold hover:-translate-y-1 transition-all duration-300">
-                        Leer bases primero
+                        class="w-full sm:w-auto text-center inline-block bg-transparent text-cream border border-cream/20 px-6 py-4 font-mono text-xs tracking-[0.12em] uppercase rounded-[2px] whitespace-nowrap hover:border-gold hover:text-gold hover:-translate-y-0.5 transition-all duration-300">
+                        CONDICIONES DE PARTICIPACIÓN
                     </a>
                 </div>
             </div>
@@ -843,22 +854,22 @@
                 <div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent">
                 </div>
                 <div class="font-display text-xl italic text-cream mb-1">¿Cómo funciona el portal?</div>
-                <div class="font-mono text-[0.6rem] tracking-[0.18em] uppercase text-white/15 mb-7">Proceso paso a paso
-                </div>
+                <div class="font-mono text-[0.6rem] tracking-[0.18em] uppercase text-white/15 mb-7">Proceso paso a paso</div>
+
                 <ul class="mb-8">
                     <template x-for="(step, i) in portalSteps" :key="i">
-                        <li
-                            class="flex items-center gap-3 py-2.5 border-b border-white/5 text-[0.92rem] font-light text-cream/65">
-                            <span
-                                class="w-6 h-6 rounded-full border border-gold/40 flex items-center justify-center font-mono text-[0.58rem] text-gold flex-none"
-                                x-text="i + 1"></span>
+                        <li class="flex items-center gap-3 py-2.5 border-b border-white/5 text-[0.92rem] font-light text-cream/65">
+                            <span class="w-5 h-5 rounded-full border border-gold/40 flex items-center justify-center font-mono text-[0.6rem] text-gold flex-none">
+                                •
+                            </span>
                             <span x-text="step"></span>
                         </li>
                     </template>
                 </ul>
+
                 <button @click="modalOpen = true"
-                    class="w-full bg-gold text-ink py-4 font-display font-bold rounded-[2px] hover:bg-gold-lt transition-all duration-300">
-                    Acceder al Portal de Incentivos ✦
+                    class="w-full bg-gold text-ink py-4 font-display font-bold rounded-[2px] uppercase tracking-wider hover:bg-gold-lt hover:-translate-y-0.5 transition-all duration-300">
+                    Postularme Ahora ✦
                 </button>
             </div>
         </div>
@@ -874,7 +885,7 @@
                     <div class="font-display text-2xl font-black italic text-gold-lt leading-none">Incentivos Teatrales
                     </div>
                     <div class="font-mono text-[0.58rem] tracking-[0.22em] uppercase text-gold/40 mt-1 mb-5">Actores
-                        S.C.G. · 2025</div>
+                        S.C.G. · 2026</div>
                     <p class="text-[0.95rem] font-light leading-[1.75] text-cream/35 max-w-[260px]">
                         Apoyamos proyectos teatrales que merecen existir. Porque el teatro es un bien cultural
                         irrenunciable.
@@ -899,7 +910,7 @@
             </div>
 
             <div class="border-t border-white/5 pt-6 flex flex-wrap justify-between items-center gap-4">
-                <div class="font-mono text-[0.6rem] tracking-[0.1em] text-white/15">© 2025 Actores S.C.G. · Todos los
+                <div class="font-mono text-[0.6rem] tracking-[0.1em] text-white/15">© 2026 Actores S.C.G. · Todos los
                     derechos reservados</div>
                 <div class="flex gap-5">
                     <template x-for="r in ['Instagram', 'Facebook', 'Contacto', 'Privacidad']" :key="r">
@@ -1012,7 +1023,7 @@
                     },
                     {
                         href: '#calendario',
-                        label: 'Calendario'
+                        label: 'Cronograma'
                     },
                     {
                         href: '#preparate',
@@ -1088,200 +1099,276 @@
                         desc: ''
                     }
                 ],
-                calendario: [{
+                calendario: [
+                    // --- ETAPA I ---
+                    {
                         roman: 'I',
-                        color: '#FDBE12',
-                        date: '9 de Junio al 22 de Junio',
+                        color: '#D4DF2F',
                         etapa: 'Inscripción de proponentes',
-                        detail: 'Del 9 de junio a las 8:00 am al 22 de junio a las 4:00 pm.',
-                        duration: 'Apertura'
+                        detail: 'Apertura de la plataforma para el registro de proyectos escénicos.',
+                        date: 'Del 9 de junio (8:00 am) al 22 de junio (4:00 pm)',
+                        duration: 'Plataforma Abierta'
                     },
                     {
                         roman: 'I',
-                        color: '#FDBE12',
-                        date: '10 de Julio',
+                        color: '#D4DF2F',
                         etapa: 'Publicación de proponentes que deben subsanar Etapa I',
-                        detail: 'A partir de las 8:00 am',
-                        duration: 'Subsanación'
+                        detail: 'Listado oficial de proyectos que requieren corregir o adjuntar documentación técnica.',
+                        date: '10 de julio',
+                        duration: 'A partir de las 8:00 am'
                     },
                     {
                         roman: 'I',
-                        color: '#FDBE12',
-                        date: '11 de Julio al 17 de Julio',
+                        color: '#D4DF2F',
                         etapa: 'Recepción de subsanaciones',
-                        detail: 'Del 11 de julio a las 8:00 am al 17 de julio a las 4:00 pm.',
-                        duration: 'Plazo límite'
+                        detail: 'Plazo estricto e improrrogable para cargar los documentos corregidos en el sistema.',
+                        date: 'Del 11 de julio (8:00 am) al 17 de julio (4:00 pm)',
+                        duration: 'Subsanaciones'
                     },
                     {
                         roman: 'I',
-                        color: '#FDBE12',
-                        date: '3 de Agosto',
+                        color: '#D4DF2F',
                         etapa: 'Publicación de proponentes que pasan a la Etapa II',
-                        detail: 'A partir de las 8:00 am',
-                        duration: 'Resultados I'
+                        detail: 'Anuncio de los proyectos habilitados para continuar a la siguiente fase.',
+                        date: '3 de agosto',
+                        duration: 'A partir de las 8:00 am'
                     },
+
+                    // --- ETAPA II ---
                     {
                         roman: 'II',
-                        color: '#3ecfc3',
-                        date: '5 de Agosto al 6 de Agosto',
+                        color: '#642D8E',
                         etapa: 'Recepción de textos y documentos de la Etapa II',
-                        detail: 'Del 5 de agosto a las 8:00 am al 6 de agosto a las 8:00 am (24 horas)',
-                        duration: '¡Solo 24 horas!'
+                        detail: 'Ventana única para la carga de libretos, guiones y documentación complementaria.',
+                        date: 'Del 5 de agosto (8:00 am) al 6 de agosto (8:00 am)',
+                        duration: 'Estricto: 24 Horas'
                     },
                     {
                         roman: 'II',
-                        color: '#3ecfc3',
-                        date: '28 de Agosto',
+                        color: '#642D8E',
                         etapa: 'Publicación de proponentes que pasan a la Etapa III',
-                        detail: 'A partir de las 8:00 am',
-                        duration: 'Resultados II'
+                        detail: 'Listado de proyectos aprobados que entran a la fase de deliberación y evaluación.',
+                        date: '28 de agosto',
+                        duration: 'A partir de las 8:00 am'
                     },
+
+                    // --- ETAPA III ---
                     {
                         roman: 'III',
-                        color: '#a07acb',
-                        date: '1 al 22 de Septiembre',
+                        color: '#EB128A',
                         etapa: 'Revisión de textos y documentación de la Etapa II por parte de los jurados externos',
-                        detail: 'Del 1 al 22 de septiembre',
-                        duration: 'Evaluación'
+                        detail: 'Evaluación y calificación exhaustiva de las propuestas a cargo del comité experto.',
+                        date: 'Del 1 al 22 de septiembre',
+                        duration: 'Periodo de Evaluación'
+                    },
+
+                    // --- ETAPA IV ---
+                    {
+                        roman: 'IV',
+                        color: '#2FE3DF',
+                        etapa: 'Publicación de proponentes seleccionados',
+                        detail: 'Anuncio oficial de los proyectos ganadores de la Convocatoria de Incentivos Teatrales.',
+                        date: '23 de septiembre',
+                        duration: 'A partir de las 8:00 am'
                     },
                     {
                         roman: 'IV',
-                        color: '#EB128A',
-                        date: '23 de Septiembre',
-                        etapa: 'Publicación de proponentes seleccionados',
-                        detail: 'A partir de las 8:00 am',
-                        duration: 'Selección'
-                    },
-                    {
-                        roman: 'V',
-                        color: '#D4DF2F',
-                        date: '24 de Septiembre al 24 de Noviembre',
+                        color: '#2FE3DF',
                         etapa: 'Montaje y ensayo de la obra',
-                        detail: 'Del 24 de septiembre al 24 de noviembre',
-                        duration: 'Post-Selección'
+                        detail: 'Fase de producción escénica, dirección, ensayos y preparación técnica de las obras premiadas.',
+                        date: 'Del 24 de septiembre al 24 de noviembre',
+                        duration: 'Producción viva'
                     },
+
+                    // --- FUNCIÓN DE ESTRENO ---
                     {
-                        roman: 'VI',
-                        color: '#1EA69C',
+                        roman: '★',
+                        color: '#C9963A',
+                        etapa: 'Función de estreno',
+                        detail: 'Por primera vez se presentará la obra ganadora ante el público general.',
                         date: 'Noviembre / Diciembre',
-                        etapa: 'FUNCIÓN DE ESTRENO',
-                        detail: 'Por primera vez se presentará la obra ante el público',
-                        duration: 'Evento Final'
+                        duration: 'Gran Estreno'
                     }
                 ],
 
                 preparate: [{
                         roman: 'I',
-                        name: 'Inscripción',
+                        name: 'Inscripción y Verificación Inicial',
                         color: '#FDBE12',
                         textOnColor: '#050207',
-                        time: '⏱ 30 días · Agosto 2026',
-                        desc: 'La puerta de entrada. Completás el formulario con tus datos personales y la información básica de tu proyecto. Precisión en la descripción es clave.',
+                        // Fechas oficiales de la Etapa I (Inscripción y proceso de subsanaciones)
+                        time: '⏱ 9 Jun (8:00 am) al 3 Ago (8:00 am) · Registro y Subsanación',
+                        desc: 'Fase inicial de postulación y registro en la plataforma. Inscripciones del 9 de junio a las 8:00 am al 22 de junio a las 4:00 pm. Publicación de deudores para subsanar el 10 de julio (8:00 am), con recepción de correcciones del 11 de julio (8:00 am) al 17 de julio (4:00 pm). Los resultados finales de esta fase se publicarán el 3 de agosto a partir de las 8:00 am.',
                         alert: {
-                            title: 'Tip:',
-                            body: 'Tené preparada una descripción de tu proyecto en 150 palabras. Es lo que más cuesta improvisar en el momento.'
+                            title: '¡Importante sobre las Firmas!',
+                            body: 'Todos los anexos deben ser diligenciados digitalmente. No se aceptarán fotos de documentos ni firmas pegadas como imagen.'
                         },
-                        docsTitle: 'Tené listo antes',
-                        docs: ['Datos personales completos (ID, dirección, teléfono)',
-                            'Correo electrónico activo (revisión diaria)',
-                            'Descripción breve del proyecto (150 palabras)', 'Género teatral y duración estimada',
-                            'Nombre o nombre tentativo de la obra'
-                        ],
+                        docsTitle: 'Documentos y Anexos Etapa I',
+                        docs: [{
+                                label: 'Anexo 1 – Manifestación del Director (PDF)',
+                                url: '#'
+                            },
+                            {
+                                label: 'Anexo 2 – Experiencia como Director General (PDF)',
+                                url: '#'
+                            },
+                            {
+                                label: 'Soportes de Experiencia',
+                                note: 'Prepara dos (2) soportes de experiencia del director. Cada uno se debe presentar en un archivo PDF independiente con sus respectivas evidencias (afiches, programas de mano, créditos o enlaces públicos).'
+                            },
+                            {
+                                label: 'Anexo 3 – Autorización de Uso de Texto (PDF)',
+                                url: '#'
+                            },
+                            {
+                                label: 'Anexo 4 – Consideraciones y Declaraciones Generales (PDF)',
+                                url: '#'
+                            }
+                        ]
                     },
                     {
                         roman: 'II',
-                        name: 'Proyecto artístico',
+                        name: 'Presentación del Texto y Documentos Adicionales',
                         color: '#3ecfc3',
                         textOnColor: '#050207',
-                        time: '⏱ 15 días · 1–15 Sep · Plazo corto',
-                        desc: 'Acá se juega el partido. Tenés 15 días para cargar la documentación completa. Si empezás a escribir la memoria cuando abre la etapa, no llegás.',
+                        // Ventana estricta de 24 horas oficial para la carga de libretos
+                        time: '⏱ Del 5 Ago (8:00 am) al 6 Ago (8:00 am) · Ventana de 24 Horas',
+                        desc: 'Carga de la documentación completa en la plataforma. Ventana única de recepción de 24 horas continuas. Recuerda que esta etapa NO cuenta con periodo de subsanación: los archivos deben subirse en los formatos exactos exigidos. Los resultados de los proyectos que avanzan se publicarán el 28 de agosto a las 8:00 am.',
                         alert: {
-                            title: '¡Atención!',
-                            body: 'La memoria artística tiene un máximo de 5 páginas. Muchos proyectos quedan fuera por exceder este límite.'
+                            title: '¡Garantiza el Anonimato!',
+                            body: 'El texto, la propuesta creativa, el presupuesto y el cronograma NO deben llevar nombres, firmas, logos ni marcas. Si incluyes algo que te identifique, el proyecto será eliminado automáticamente.'
                         },
-                        docsTitle: 'Tené listo antes',
-                        docs: ['Memoria artística (PDF, máx. 5 páginas)', 'Sinopsis completa de la obra',
-                            'Listado de elenco previsto con roles', 'Equipo técnico: director, diseñadores, etc.',
-                            'CV del director o directora (PDF)'
-                        ],
+                        docsTitle: 'Formatos Descargables Etapa II',
+                        docs: [{
+                                label: 'Anexo 5 - Carta de intención del elenco (PDF)',
+                                url: '#'
+                            },
+                            {
+                                label: 'Texto Teatral (PDF Único)',
+                                url: '#'
+                            },
+                            {
+                                label: 'Registro de Autor - DNDA (PDF)',
+                                url: '#'
+                            },
+                            {
+                                label: 'Anexo 6 – Propuesta Creativa (PDF)',
+                                url: '#'
+                            },
+                            {
+                                label: 'Anexo 7 – Presupuesto (Excel)',
+                                url: '#'
+                            },
+                            {
+                                label: 'Anexo 8 – Cronograma de producción (Excel)',
+                                url: '#'
+                            }
+                        ]
                     },
                     {
                         roman: 'III',
-                        name: 'Evaluación',
+                        name: 'Evaluación y Revisión de los Proyectos',
                         color: '#a07acb',
                         textOnColor: '#ffffff',
-                        time: '⏱ 15 días · 16–30 Sep',
-                        desc: 'El jurado trabaja. Aprovechá este tiempo para preparar los documentos legales y el presupuesto, porque el siguiente plazo es de solo 10 días.',
+                        // Periodo de deliberación por parte de los jurados externos
+                        time: '⏱ Del 1 al 22 de Septiembre · Fase de Calificación',
+                        desc: 'El jurado externo califica los proyectos presentados sobre un puntaje máximo de 100 puntos durante este periodo reservado de deliberación. Los resultados con los seleccionados oficiales se publicarán directamente en la plataforma al finalizar esta etapa.',
                         alert: {
-                            title: 'Aprovechá este tiempo:',
-                            body: 'Pedí certificados y organizá tus documentos legales. La etapa IV abre sin aviso previo.'
+                            title: 'Puntaje Mínimo Requerido:',
+                            body: 'Para poder optar a uno de los dos (2) incentivos económicos, el proyecto debe alcanzar un mínimo de 70 puntos. De lo contrario, los incentivos podrán declararse desiertos.'
                         },
-                        docsTitle: 'Preparate para la etapa siguiente',
-                        docs: ['Presupuesto desglosado de producción', 'Cronograma de realización mes a mes',
-                            'Documentación de personería (si aplica)', 'Registro tributario activo y habilitado'
-                        ],
+                        docsTitle: 'Criterios de Evaluación',
+                        docs: [{
+                                label: '1. Solidez, coherencia, creatividad, personajes y trama',
+                                note: 'Puntuación máxima: Hasta 50 puntos.'
+                            },
+                            {
+                                label: '2. Composición estética (Universo sonoro, visual, escenografía y vestuario)',
+                                note: 'Puntuación máxima: Hasta 20 puntos.'
+                            },
+                            {
+                                label: '3. Coherencia y viabilidad del proyecto con los recursos',
+                                note: 'Puntuación máxima: Hasta 15 puntos.'
+                            },
+                            {
+                                label: '4. Innovación de la propuesta escénica',
+                                note: 'Puntuación máxima: Hasta 15 puntos.'
+                            }
+                        ]
                     },
                     {
                         roman: 'IV',
-                        name: 'Documentación',
-                        color: '#EB128A',
+                        name: 'Asignación de Incentivos, Ensayos y Estreno',
+                        color: '#eb128a',
                         textOnColor: '#ffffff',
-                        time: '⏱ 10 días · 1–10 Oct · ¡Muy corto!',
-                        desc: 'Solo proyectos preseleccionados acceden aquí. No hay posibilidad de extensión. Quien no carga en tiempo, pierde la instancia automáticamente.',
+                        // Lanzamiento de resultados, periodo completo de montaje y rango de estreno
+                        time: '⏱ Resultados: 23 Sep (8:00 am) · Montaje hasta el 24 Nov',
+                        desc: '¡Felicidades a los ganadores! Publicación de seleccionados el 23 de septiembre a las 8:00 am. El periodo oficial para el montaje escénico y ensayos correrá desde el 24 de septiembre hasta el 24 de noviembre. Las funciones de estreno ante el público general se realizarán durante los meses de Noviembre y Diciembre.',
                         alert: {
-                            title: 'Sin excepciones:',
-                            body: 'El sistema cierra a las 23:59 del día 10. Subí todo con al menos 2 días de anticipación.'
+                            title: '¡Plazo Máximo Obligatorio!',
+                            body: 'Debes enviar un correo aceptando el incentivo dentro de los 3 días hábiles siguientes a la publicación. Si no lo haces, el cupo se le entregará al siguiente proyecto en la lista.'
                         },
-                        docsTitle: 'Documentos requeridos',
-                        docs: ['Presupuesto desglosado firmado (PDF)', 'Plan de producción y cronograma',
-                            'Declaración jurada de originalidad', 'Documentación impositiva vigente'
-                        ],
-                    },
-                    {
-                        roman: 'V',
-                        name: 'Selección',
-                        color: '#D4DF2F',
-                        textOnColor: '#050207',
-                        time: '⏱ Noviembre 2026',
-                        desc: 'Los seleccionados son notificados por correo. Se firma el acuerdo de incentivo y se realiza el primer desembolso (50%).',
-                        alert: {
-                            title: 'Si resultás seleccionado/a:',
-                            body: 'Tenés 48 horas para confirmar la aceptación del incentivo una vez notificado.'
-                        },
-                        docsTitle: 'Lo que sucede si ganás',
-                        docs: ['Notificación por correo (revisión diaria)', 'Firma de acuerdo de incentivo en 48 hs',
-                            'Primer desembolso del 50% del incentivo', 'Segundo desembolso al estreno de la obra'
-                        ],
-                    },
+                        docsTitle: 'Pasos y Beneficios de los Seleccionados',
+                        docs: [{
+                                label: '1. Enviar correo de aceptación',
+                                note: 'Escribe a incentivos@actores.org.co confirmando la aceptación del incentivo dentro del tiempo establecido.'
+                            },
+                            {
+                                label: '2. Programar las 60 horas de ensayo',
+                                note: 'El incentivo te incluye 60 horas de ensayo en el Centro Camaleón. Debes reservarlas previamente según la disponibilidad de la sala.'
+                            },
+                            {
+                                label: 'Contacto para reservas de sala',
+                                note: 'Escribe a centrocamaleon@actores.org.co o comunícate al celular 318 812 9082 para coordinar tus horarios.'
+                            }
+                        ]
+                    }
                 ],
 
                 exclusion: {
-                    automatic: [
-                        'Presentar más de un proyecto por convocatoria',
-                        'No cumplir con el plazo de entrega en cualquier etapa',
-                        'Documentación incompleta o con datos inconsistentes',
-                        'Proyectos ya estrenados profesionalmente',
-                        'Postulante no residente en el país durante ejecución',
-                        'Integrantes del equipo con incentivo activo anterior',
+                    proponente: [
+                        'No cumplir con los requisitos mínimos de participación.',
+                        'Participar en más de una propuesta dentro de la presente convocatoria.',
+                        'Ocultar información relevante o presentar información falsa.',
+                        'No diligenciar o firmar la documentación obligatoria.',
+                        'No atender las solicitudes de subsanación dentro del plazo establecido.',
+                        'Interferir o intentar interferir en el desarrollo del proceso.',
+                        'Realizar prácticas abusivas, acoso o amenazas.',
+                        'Utilizar el nombre de ACTORES S.C.G. con fines indebidos.',
+                        'Destinar el incentivo económico a fines distintos a los aprobados.'
                     ],
-                    evaluative: [
-                        'Proyecto sin viabilidad técnica o presupuestaria demostrada',
-                        'Memoria artística que no respeta el formato requerido',
-                        'Presupuesto fuera de los rangos admitidos',
-                        'Trayectoria no verificable con los documentos presentados',
-                        'Ausencia en instancias de entrevista sin justificación',
-                        'Declaración jurada con información falsa o imprecisa',
+                    documentacion: [
+                        'Presentarse por medios distintos a los canales oficiales.',
+                        'Enviarse desde un correo electrónico no registrado ante la Sociedad.',
+                        'Entregarse fuera de la fecha y hora límite de la convocatoria.',
+                        'Formatos o anexos cargados en blanco.',
+                        'Archivos protegidos o cargados con contraseñas bloqueadas.',
+                        'No adjuntar los documentos obligatorios dentro del plazo.',
+                        'Presentar inconsistencias o contradicciones en la información.',
+                        'Documentos que no permitan corroborar la veracidad de los datos.',
+                        'Romper el anonimato (logos, nombres, marcas de agua o metadatos).',
+                        'Alterar o modificar los formatos oficiales establecidos.'
                     ],
+                    director: [
+                        'No cumplir con los requisitos mínimos de participación.',
+                        'Ser reemplazado sin autorización previa y escrita de ACTORES S.C.G.',
+                        'No adjuntar los dos (2) soportes de experiencia requeridos.',
+                        'Abandonar el desarrollo de la propuesta sin debida justificación.'
+                    ],
+                    elenco: [
+                        'No cumplir con los requisitos mínimos de participación.',
+                        'Que algún integrante participe en más de una propuesta de la convocatoria.',
+                        'Contar con algún integrante menor de edad al momento del registro.',
+                        'Modificar el elenco principal sin previo aviso y sin carta de intención.'
+                    ]
                 },
 
                 portalSteps: [
-                    'Ingresas con tus credenciales institucionales',
-                    'Completás el perfil del postulante',
-                    'Cargás la información de tu proyecto',
-                    'Subís los documentos de cada etapa',
-                    'Seguís el estado de tu postulación en tiempo real',
+                    'Validación de socio: Inicia sesión con las credenciales enviadas a tu correo registrado ante la sociedad.',
+                    'Gestión de anexos: Diligencia los anexos oficiales digitalmente.',
+                    'Carga al sistema: Carga tus documentos; la plataforma te guiará en cada etapa del proceso.',
+                    'Radicado oficial: Recibirás un número de radicado al correo registrado en la sociedad.'
                 ],
-
                 footerCols: [{
                         title: 'El programa',
                         links: [{
@@ -1294,7 +1381,7 @@
                             },
                             {
                                 href: '#calendario',
-                                label: 'Calendario'
+                                label: 'Cronograma'
                             },
                             {
                                 href: '#preparate',

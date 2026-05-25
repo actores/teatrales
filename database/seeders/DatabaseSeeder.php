@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             InitialSetupSeeder::class,
-            SociosExcelSeeder::class,
+            // SociosExcelSeeder::class,
         ]);
     }
 }

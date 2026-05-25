@@ -34,10 +34,10 @@ class InitialSetupSeeder extends Seeder
         DB::table('convocatorias')->updateOrInsert(
             ['id' => 1],
             [
-                'nombre' => 'Incentivos Audiovisuales',
+                'nombre' => 'Incentivos Teatrales 2026',
                 'descripcion' => 'Fondo de incentivos para el desarrollo actoral.',
-                'fecha_inicio' => '2026-01-01',
-                'fecha_fin' => '2026-12-31',
+                'fecha_inicio' => '2026-06-09',
+                'fecha_fin' => '2026-12-01',
                 'estado' => 'abierta',
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -102,15 +102,15 @@ class InitialSetupSeeder extends Seeder
             // ETAPA 1
             ['id' => 1, 'nombre' => 'ANEXO 1: MANIFESTACIÓN DEL DIRECTOR', 'etapa_id' => 1, 'obligatorio' => 1, 'permite_subsanacion' => 1],
             ['id' => 2, 'nombre' => 'ANEXO 2: EXPERIENCIA COMO DIRECTOR GENERAL', 'etapa_id' => 1, 'obligatorio' => 1, 'permite_subsanacion' => 1],
-            ['id' => 3, 'nombre' => 'ANEXO 3: AUTORIZACIÓN USO DEL GUION', 'etapa_id' => 1, 'obligatorio' => 0, 'permite_subsanacion' => 1],
-            ['id' => 4, 'nombre' => 'CERTIFICADO Y EVIDENCIAS 1', 'etapa_id' => 1, 'obligatorio' => 1, 'permite_subsanacion' => 1],
-            ['id' => 5, 'nombre' => 'CERTIFICADO Y EVIDENCIAS 2', 'etapa_id' => 1, 'obligatorio' => 1, 'permite_subsanacion' => 1],
+            ['id' => 3, 'nombre' => 'ANEXO 3: AUTORIZACIÓN USO DE TEXTO', 'etapa_id' => 1, 'obligatorio' => 0, 'permite_subsanacion' => 1],
+            ['id' => 4, 'nombre' => 'EVIDENCIAS 1', 'etapa_id' => 1, 'obligatorio' => 1, 'permite_subsanacion' => 1],
+            ['id' => 5, 'nombre' => 'EVIDENCIAS 2', 'etapa_id' => 1, 'obligatorio' => 1, 'permite_subsanacion' => 1],
             ['id' => 6, 'nombre' => 'ANEXO 4: CONSIDERACIONES Y DECLARACIONES GENERALES', 'etapa_id' => 1, 'obligatorio' => 1, 'permite_subsanacion' => 1],
 
             // ETAPA 2 (Ajustados a mayúsculas)
             ['id' => 7, 'nombre' => 'CARTA DE INTENCIÓN', 'etapa_id' => 2, 'obligatorio' => 1, 'permite_subsanacion' => 0],
-            ['id' => 8, 'nombre' => 'GUION', 'etapa_id' => 2, 'obligatorio' => 1, 'permite_subsanacion' => 0],
-            ['id' => 9, 'nombre' => 'RADICADO GUION DNDA', 'etapa_id' => 2, 'obligatorio' => 1, 'permite_subsanacion' => 0],
+            ['id' => 8, 'nombre' => 'TEXTO TEATRAL', 'etapa_id' => 2, 'obligatorio' => 1, 'permite_subsanacion' => 0],
+            ['id' => 9, 'nombre' => 'REGISTRO DE AUTOR DNDA', 'etapa_id' => 2, 'obligatorio' => 1, 'permite_subsanacion' => 0],
             ['id' => 10, 'nombre' => 'PROPUESTA CREATIVA', 'etapa_id' => 2, 'obligatorio' => 1, 'permite_subsanacion' => 0],
             ['id' => 11, 'nombre' => 'PRESUPUESTO', 'etapa_id' => 2, 'obligatorio' => 1, 'permite_subsanacion' => 0],
             ['id' => 12, 'nombre' => 'CRONOGRAMA', 'etapa_id' => 2, 'obligatorio' => 1, 'permite_subsanacion' => 0],
