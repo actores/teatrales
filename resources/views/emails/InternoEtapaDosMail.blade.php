@@ -4,122 +4,218 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;700;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;600;700&display=swap');
         
-        body { margin: 0; padding: 0; background-color: #f4f4f4; font-family: 'Inter', Arial, sans-serif; color: #333333; }
-        .wrapper { width: 100%; table-layout: fixed; background-color: #f4f4f4; padding-bottom: 60px; }
-        .main-card { max-width: 600px; margin: 20px auto; background-color: #ffffff; border: 1px solid #dddddd; overflow: hidden; }
-        
-        /* Estilo Industrial Header */
-        .industrial-header {
-            background-color: #ff6600; 
-            padding: 40px 20px;
-            text-align: center;
-            border-bottom: 12px solid #000000;
-        }
-        
-        .tag-tech {
-            display: inline-block;
-            background-color: #000000;
-            color: #ff6600;
-            font-family: monospace;
-            font-size: 10px;
-            padding: 4px 12px;
-            letter-spacing: 3px;
-            font-weight: bold;
-            margin-bottom: 15px;
-            text-transform: uppercase;
-        }
-        
-        .font-bebas { font-family: 'Bebas Neue', Arial, sans-serif; }
-        .main-title { 
-            font-size: 45px; 
-            line-height: 0.85; 
-            color: #000000; 
+        body { 
             margin: 0; 
-            text-transform: uppercase; 
-            letter-spacing: -1px;
+            padding: 0; 
+            background-color: #12081a; /* night */
+            font-family: 'Cormorant Garamond', 'Georgia', serif; 
+            color: #ffffff; 
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .wrapper { 
+            width: 100%; 
+            table-layout: fixed; 
+            background-color: #050207; /* ink */
+            padding-bottom: 60px; 
+        }
+        
+        .main-card { 
+            max-width: 600px; 
+            margin: 40px auto; 
+            background-color: #12081a; /* night */
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+            overflow: hidden; 
+        }
+
+        .top-brand-line {
+            height: 2px;
+            background-color: #FDBE12; /* gold */
+            width: 100%;
+        }
+        
+        .header-section {
+            padding: 50px 40px 30px 40px;
+            text-align: center;
+        }
+        
+        .pill-tag {
+            display: inline-block;
+            border: 1px solid rgba(214, 223, 47, 0.2); /* gold-lt/20 */
+            background-color: rgba(214, 223, 47, 0.02);
+            color: #D4DF2F; /* gold-lt */
+            font-family: 'Inter', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+        }
+        
+        .main-title { 
+            font-family: 'Playfair Display', 'Georgia', serif;
+            font-size: 40px; 
+            line-height: 1.1; 
+            color: #ffffff; 
+            margin: 0; 
+            font-weight: 400;
+        }
+
+        .main-title em {
+            font-style: italic;
+            color: #FDBE12; /* gold */
         }
         
         .radicado-badge {
-            background: #000000;
-            color: #ffffff;
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            color: #FDBE12; /* gold */
+            background-color: rgba(253, 190, 18, 0.08);
+            border: 1px solid rgba(253, 190, 18, 0.2);
             display: inline-block;
-            padding: 5px 15px;
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 22px;
-            margin-top: 15px;
+            padding: 6px 16px;
+            margin-top: 20px;
             letter-spacing: 1px;
         }
 
-        .content { padding: 30px 40px; }
+        .content { padding: 20px 40px 40px 40px; }
+        
         .section-header { 
-            font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: #000000; 
-            border-bottom: 2px solid #000000; margin: 25px 0 15px 0; padding-bottom: 3px;
+            font-family: 'Playfair Display', serif; 
+            font-size: 20px; 
+            font-style: italic;
+            color: #FDBE12; /* gold */
+            border-bottom: 1px solid rgba(253, 190, 18, 0.2); 
+            margin: 35px 0 15px 0; 
+            padding-bottom: 6px;
         }
 
-        /* Tablas de Info */
-        table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
-        td { padding: 10px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
-        .label { width: 35%; color: #888888; font-weight: 700; text-transform: uppercase; font-size: 10px; letter-spacing: 1px; }
-        .value { width: 65%; color: #000000; font-weight: 500; }
+        /* Tablas */
+        table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
+        td { padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.03); font-size: 16px; vertical-align: middle; }
+        
+        .label { 
+            width: 35%; 
+            color: rgba(255, 255, 255, 0.4); 
+            font-family: 'Inter', sans-serif;
+            font-weight: 600; 
+            text-transform: uppercase; 
+            font-size: 10px; 
+            letter-spacing: 2px; 
+        }
+        
+        .value { 
+            width: 65%; 
+            color: rgba(255, 255, 255, 0.9); 
+            font-weight: 400; 
+        }
 
-        /* Tarjetas de Documentos Estilo Audit */
+        /* Expediente y Documentos */
         .doc-item { 
-            background-color: #f9f9f9; 
-            border: 1px solid #eeeeee; 
-            padding: 15px; 
-            margin-bottom: 10px; 
-            border-left: 4px solid #ff6600;
+            background-color: rgba(255, 255, 255, 0.01); 
+            border: 1px solid rgba(255, 255, 255, 0.04); 
+            padding: 16px; 
+            margin-bottom: 12px; 
+            border-left: 3px solid #D4DF2F; /* gold-lt */
         }
-        .doc-type-tag { font-size: 9px; color: #ff6600; font-weight: 900; margin-bottom: 4px; text-transform: uppercase; }
-        .doc-name { font-family: monospace; font-size: 12px; color: #333; font-weight: bold; margin-bottom: 10px; word-break: break-all; }
+        
+        .doc-type-tag { 
+            font-family: 'Inter', sans-serif;
+            font-size: 9px; 
+            color: #D4DF2F; 
+            font-weight: 600; 
+            margin-bottom: 6px; 
+            letter-spacing: 1px;
+        }
+        
+        .doc-name { 
+            font-family: 'DM Mono', monospace; 
+            font-size: 12px; 
+            color: rgba(255, 255, 255, 0.8); 
+            margin-bottom: 12px; 
+            word-break: break-all; 
+        }
         
         .btn-download {
             display: inline-block;
-            background-color: #000000;
-            color: #ffffff !important;
-            padding: 6px 12px;
+            background-color: transparent;
+            color: #FDBE12 !important; /* gold */
+            border: 1px solid rgba(253, 190, 18, 0.4);
+            padding: 6px 14px;
             text-decoration: none;
-            font-size: 11px;
-            font-weight: bold;
+            font-family: 'Inter', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1px;
+            transition: all 0.3s ease;
         }
 
-        /* Estilo para Elenco */
+        /* Elenco / Actores */
         .actor-item {
-            border: 1px solid #000;
-            padding: 12px;
-            margin-bottom: 8px;
-            background-color: #ffffff;
+            background-color: rgba(30, 13, 43, 0.3); /* deep/30 */
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 16px;
+            margin-bottom: 10px;
         }
-        .actor-name { font-weight: 900; color: #000; font-size: 15px; text-transform: uppercase; }
-        .actor-meta { font-family: monospace; font-size: 11px; color: #666; margin-top: 4px; }
+        
+        .actor-name { 
+            font-family: 'Playfair Display', serif;
+            font-size: 18px; 
+            color: #ffffff; 
+            font-style: italic;
+        }
+        
+        .actor-meta { 
+            font-family: 'DM Mono', monospace; 
+            font-size: 11px; 
+            color: rgba(255, 255, 255, 0.4); 
+            margin-top: 6px; 
+        }
 
-        .footer { padding: 30px; text-align: center; background-color: #000000; color: #ffffff; }
-        .footer-legal { font-size: 9px; color: #666; text-transform: uppercase; letter-spacing: 2px; }
+        .footer { 
+            padding: 50px 40px; 
+            text-align: center; 
+            background-color: #050207; /* ink */
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+        }
+        
+        .footer-legal { 
+            font-family: 'Inter', sans-serif;
+            font-size: 9px; 
+            color: rgba(255, 255, 255, 0.4); 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            line-height: 2;
+        }
     </style>
 </head>
 <body>
     <div class="wrapper">
         <div class="main-card">
+            <div class="top-brand-line"></div>
             
-            <div class="industrial-header">
-                <div class="tag-tech">AUDIT_LOG // REPORTE_TÉCNICO</div>
-                <h1 class="font-bebas main-title">
-                    ETAPA 02<br>
-                    <span style="color: #ffffff;">COMPLETADA</span>
-                </h1>
+            <nav style="padding: 35px 0 25px 0; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.03);">
+                <img src="{{ asset('resources/imagenes/logo_incentivos.svg') }}"
+                     alt="Logo Incentivos"
+                     style="height: 65px; width: auto; display: inline-block; border: 0;">
+            </nav>
+            
+            <div class="header-section">
+                <div class="pill-tag">Reporte Técnico // Expediente</div>
+                <h1 class="main-title">Etapa II <em>Completada</em></h1>
                 <div class="radicado-badge">RADICADO: {{ $proyecto->codigo_radicado }}</div>
             </div>
 
             <div class="content">
-                <div class="section-header">01. DATOS DEL PROYECTO</div>
+                <div class="section-header">01. Datos del Proyecto</div>
                 <table>
                     <tr>
                         <td class="label">Obra:</td>
-                        <td class="value"><strong>"{{ mb_strtoupper($proyecto->titulo) }}"</strong></td>
+                        <td class="value" style="font-style: italic; color: #ffffff;">"{{ mb_strtoupper($proyecto->titulo) }}"</td>
                     </tr>
                     <tr>
                         <td class="label">Proponente:</td>
@@ -127,39 +223,41 @@
                     </tr>
                     <tr>
                         <td class="label">Fecha Reporte:</td>
-                        <td class="value" style="font-family: monospace;">{{ now()->format('d/m/Y H:i:s') }}</td>
+                        <td class="value" style="font-family: 'DM Mono', monospace; color: rgba(255,255,255,0.6);">{{ now()->format('d/m/Y H:i:s') }}</td>
                     </tr>
                 </table>
 
-                <div class="section-header">02. EXPEDIENTE TÉCNICO (ETAPA 2)</div>
+                <div class="section-header">02. Expediente Técnico (Etapa 2)</div>
                 @foreach($proyecto->documentos->whereIn('tipo_documento_id', [8, 9, 10, 11, 12]) as $doc)
                     <div class="doc-item">
                         <div class="doc-type-tag">
                             {{ match((int)$doc->tipo_documento_id) { 
-                                8 => 'GUION FINAL', 
-                                9 => 'RADICADO DNDA', 
-                                10 => 'PROPUESTA CREATIVA', 
-                                11 => 'PRESUPUESTO', 
-                                12 => 'CRONOGRAMA', 
-                                default => 'DOCUMENTO TÉCNICO' 
+                                8 => 'Guion Final', 
+                                9 => 'Radicado DNDA', 
+                                10 => 'Propuesta Creativa', 
+                                11 => 'Presupuesto', 
+                                12 => 'Cronograma', 
+                                default => 'Documento Técnico' 
                             } }}
                         </div>
                         <div class="doc-name">{{ basename($doc->ruta_archivo) }}</div>
-                        <a href="{{ url('storage/' . $doc->ruta_archivo) }}" target="_blank" class="btn-download">DESCARGAR PARA REVISIÓN</a>
+                        <a href="{{ url('storage/' . $doc->ruta_archivo) }}" target="_blank" class="btn-download">
+                            Descargar para revisión
+                        </a>
                     </div>
                 @endforeach
 
-                <div class="section-header">03. ELENCO Y CARTAS DE INTENCIÓN</div>
+                <div class="section-header">03. Elenco y Cartas de Intención</div>
                 @foreach($proyecto->elenco as $actor)
                     <div class="actor-item">
                         <div class="actor-name">{{ mb_strtoupper($actor->name) }}</div>
                         <div class="actor-meta">
-                            ID: {{ $actor->identificacion }} | 
-                            DOC: {{ basename($actor->pivot->archivo_autorizacion_path) }}
+                            ID: {{ $actor->identificacion }}<br>
+                            <span style="color: rgba(255,255,255,0.3);">DOC: {{ basename($actor->pivot->archivo_autorizacion_path) }}</span>
                         </div>
-                        <div style="margin-top: 10px;">
-                            <a href="{{ url('storage/' . $actor->pivot->archivo_autorizacion_path) }}" target="_blank" class="btn-download" style="background-color: #ff6600; color: #000 !important; border: none;">
-                                VER CARTA INTENCIÓN
+                        <div style="margin-top: 14px;">
+                            <a href="{{ url('storage/' . $actor->pivot->archivo_autorizacion_path) }}" target="_blank" class="btn-download" style="color: #D4DF2F !important; border-color: rgba(214, 223, 47, 0.3);">
+                                Ver carta intención
                             </a>
                         </div>
                     </div>
@@ -167,9 +265,14 @@
             </div>
 
             <div class="footer">
+                <img src="https://incentivos.actores.tech/resources/imagenes/logo.png" 
+                     alt="Logo Actores" 
+                     width="110" 
+                     style="display: block; margin: 0 auto 25px auto; border: 0; opacity: 0.7;">
+                
                 <div class="footer-legal">
                     ACTORES S.C.G. • BOGOTÁ, COLOMBIA • {{ date('Y') }}<br>
-                    <span style="color: #ff6600;">SISTEMA DE GESTIÓN DE INCENTIVOS</span>
+                    <span style="color: #FDBE12; font-weight: 600;">SISTEMA INTERNO DE GESTIÓN DE INCENTIVOS</span>
                 </div>
             </div>
         </div>

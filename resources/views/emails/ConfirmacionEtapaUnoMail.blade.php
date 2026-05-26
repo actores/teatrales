@@ -4,247 +4,300 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Incentivos 2026 - Registro Exitoso</title>
+    <title>Incentivos Teatrales 2026 · Actores S.C.G.</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;700;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;600&display=swap');
 
         body {
             margin: 0;
             padding: 0;
-            background-color: #000000;
-            font-family: 'Inter', Helvetica, Arial, sans-serif;
+            background-color: #12081a;
+            /* night */
+            font-family: 'Cormorant Garamond', 'Georgia', serif;
             color: #ffffff;
+            -webkit-font-smoothing: antialiased;
         }
 
         .wrapper {
             width: 100%;
             table-layout: fixed;
-            background-color: #ffffff;
+            background-color: #050207;
+            /* ink */
             padding-bottom: 60px;
         }
 
-        .main-card {
+        .main-container {
             max-width: 600px;
             margin: 40px auto;
-            background-color: #000000;
-            border: 1px solid #1a1a1a;
+            background-color: #12081a;
+            /* night */
+            border: 1px solid rgba(255, 255, 255, 0.05);
             overflow: hidden;
         }
 
-        .industrial-header {
-            background-color: #ff6600;
-            padding: 60px 20px;
+        /* Línea superior dorada idéntica a las param-cards de la web */
+        .top-brand-line {
+            height: 2px;
+            background-color: #FDBE12;
+            /* gold */
+            width: 100%;
+        }
+
+        .header-section {
+            padding: 50px 40px 40px 40px;
             text-align: center;
-            border-bottom: 15px solid #000000;
-            position: relative;
         }
 
-        .hud-tag {
+        .pill-tag {
             display: inline-block;
-            background-color: #000000;
-            color: #ffffff;
-            font-family: monospace;
+            border: 1px solid rgba(214, 223, 47, 0.2);
+            /* gold-lt/20 */
+            background-color: rgba(214, 223, 47, 0.02);
+            color: #D4DF2F;
+            /* gold-lt */
+            font-family: 'Inter', sans-serif;
             font-size: 10px;
-            padding: 5px 15px;
-            letter-spacing: 4px;
-            font-weight: bold;
-            margin-bottom: 20px;
+            font-weight: 600;
             text-transform: uppercase;
-        }
-
-        .font-bebas {
-            font-family: 'Bebas Neue', 'Arial Black', sans-serif;
+            padding: 6px 16px;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
         }
 
         .main-title {
-            font-size: 70px;
-            line-height: 0.85;
-            color: #000000;
-            margin: 0;
-            text-transform: uppercase;
-            letter-spacing: -2px;
+            font-family: 'Playfair Display', 'Georgia', serif;
+            font-size: 42px;
+            line-height: 1.1;
+            color: #ffffff;
+            font-weight: 400;
+            margin: 0 0 10px 0;
         }
 
-        .content {
-            padding: 50px 40px;
+        .main-title em {
+            font-style: italic;
+            color: #D4DF2F;
+            /* gold-lt */
+        }
+
+        .subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-top: 15px;
+        }
+
+        .content-body {
+            padding: 20px 40px 40px 40px;
             text-align: center;
         }
 
-        .welcome-tag {
-            font-size: 12px;
-            color: #ff6600;
-            font-weight: 900;
-            letter-spacing: 5px;
-            margin-bottom: 10px;
+        .welcome-back {
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            color: #FDBE12;
+            /* gold */
+            letter-spacing: 3px;
             text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 8px;
         }
 
         .user-name {
-            font-size: 42px;
-            line-height: 0.9;
+            font-family: 'Playfair Display', 'Georgia', serif;
+            font-size: 32px;
             color: #ffffff;
-            margin-bottom: 30px;
-            text-transform: uppercase;
+            margin-bottom: 25px;
+            font-style: italic;
         }
 
-        .info-text {
-            font-size: 14px;
-            line-height: 1.8;
-            color: #888888;
+        .info-paragraph {
+            font-size: 18px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.7);
             margin-bottom: 35px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            font-weight: 300;
         }
 
-        .project-title {
+        .project-highlight {
             color: #ffffff;
-            font-weight: 900;
-            border-bottom: 2px solid #ff6600;
+            border-bottom: 1px solid rgba(253, 190, 18, 0.3);
+            font-style: italic;
         }
 
-        .radicado-box {
-            background-color: #080808;
-            border: 2px dashed #333;
-            padding: 40px 20px;
-            text-align: center;
-            margin-bottom: 40px;
+        /* Caja de Radicado estilo Web Premium */
+        .radicado-card {
+            background-color: rgba(30, 13, 43, 0.4);
+            /* deep/40 */
+            border: 1px solid rgba(253, 190, 18, 0.1);
+            padding: 30px 20px;
+            margin-bottom: 45px;
+            position: relative;
+        }
+
+        .radicado-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #D4DF2F;
+            /* gold-lt */
         }
 
         .radicado-label {
+            font-family: 'Inter', sans-serif;
             font-size: 10px;
-            font-weight: 900;
-            color: #ff6600;
-            letter-spacing: 5px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 3px;
             text-transform: uppercase;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
             display: block;
         }
 
         .radicado-code {
-            font-size: 50px;
-            color: #ffffff;
-            letter-spacing: 4px;
-            line-height: 1;
-            text-transform: uppercase;
-        }
-
-        .action-container {
-            background-color: #ffffff;
-            padding: 60px 30px;
-            text-align: center;
-        }
-
-        .action-title {
+            font-family: 'DM Mono', monospace;
             font-size: 32px;
-            color: #000000;
-            line-height: 1;
-            margin-bottom: 25px;
-            text-transform: uppercase;
+            color: #FDBE12;
+            /* gold */
+            letter-spacing: 2px;
+            font-weight: 400;
         }
 
-        .btn-industrial {
-            background-color: #000000;
-            color: #ffffff !important;
-            padding: 20px 35px;
-            text-decoration: none;
-            font-size: 24px;
-            letter-spacing: 3px;
-            display: inline-block;
-            border: 4px solid #000000;
-            box-shadow: 8px 8px 0px #ff6600;
-            text-transform: uppercase;
-        }
-
-        .footer {
-            padding: 50px 20px;
+        /* Botón e interacciones integrados al fondo oscuro */
+        .action-section {
+            padding: 20px 20px 40px 20px;
             text-align: center;
-            background-color: #000000;
-            border-top: 1px solid #1a1a1a;
         }
 
-        .footer-legal {
+        .action-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 25px;
+        }
+
+        .btn-premium {
+            display: inline-block;
+            background-color: #FDBE12;
+            /* gold */
+            color: #050207 !important;
+            /* ink */
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 16px 36px;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .portal-link {
+            font-family: 'Inter', sans-serif;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(253, 190, 18, 0.2);
+            padding-bottom: 2px;
+        }
+
+        .footer-section {
+            padding: 50px 40px;
+            text-align: center;
+            background-color: #050207;
+            /* ink */
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .footer-text {
+            font-family: 'Inter', sans-serif;
             font-size: 9px;
-            color: #ffffff;
+            color: rgba(255, 255, 255, 0.4);
             letter-spacing: 2px;
             text-transform: uppercase;
             line-height: 2;
-            opacity: 0.5;
         }
     </style>
 </head>
 
 <body>
     <div class="wrapper">
-        <div class="main-card">
-            <nav style="background-color: #000000; width: 100%; padding: 40px 0 30px 0; border-bottom: 1px solid #1a1a1a; text-align: center;">
-                <div style="max-width: 600px; margin: 40px auto;">
+        <div class="main-container">
+            <div class="top-brand-line"></div>
 
-                    <div style="text-align: center;color: #ffffff; font-family: 'Arial', sans-serif; font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 35px; letter-spacing: 4px;">
-                        ACTORES S.C.G.
-                    </div>
-
-                    <div style="text-align: center;">
-                        <img src="https://incentivos.actores.tech/resources/imagenes/logo_incentivos.svg"
-                            alt="Logo Incentivos"
-                            style="height: 100px; width: auto; display: inline-block;">
-                    </div>
-
-                </div>
+            <!-- Navbar Superior -->
+            <nav style="padding: 35px 0 25px 0; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.03);">
+                <!-- Navbar Superior -->
+                <nav
+                    style="padding: 35px 0 25px 0; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.03);">
+                    <img src="{{ url(asset('resources/imagenes/logo_incentivos.svg')) }}" alt="Incentivos Teatrales"
+                        style="height: 65px; width: auto; display: inline-block;">
+                </nav>
             </nav>
 
-            <div class="industrial-header">
-                <div class="hud-tag"><span style="color: #ff0000;">●</span> REC_2026</div>
-                <h1 class="font-bebas main-title" style="letter-spacing: 2px;">
-                    REGISTRO<br><span style="color: #ffffff; letter-spacing: 3px;">COMPLETO</span></h1>
-                <div style="font-size: 10px; color: #000; letter-spacing: 6px; margin-top: 20px; font-weight: 900; text-transform: uppercase; opacity: 0.7;">
-                    INCENTIVOS AUDIOVISUALES 2026
-                </div>
+            <!-- Encabezado Principal Epico -->
+            <div class="header-section">
+                <div class="pill-tag">Convocatoria Oficial</div>
+                <h1 class="main-title">Tu obra merece<br><em>el escenario.</em></h1>
+                <div class="subtitle">Registro Completado Exitosamente</div>
             </div>
 
-            <div class="content">
-                <div class="welcome-tag font-bebas">PROPONENTE IDENTIFICADO</div>
-                <div class="font-bebas user-name">{{ mb_strtoupper($socio->name ?? 'ERICK NICOLÁS HERNÁNDEZ') }}</div>
+            <!-- Cuerpo del Mensaje -->
+            <div class="content-body">
+                <div class="welcome-back">Proponente Identificado</div>
+                <div class="user-name">{{ mb_strtoupper($socio->name ?? 'ERICK NICOLÁS HERNÁNDEZ') }}</div>
 
-                <p class="info-text">
-                    TU PROPUESTA TITULADA
-                    <span class="project-title">"{{ mb_strtoupper($proyecto->titulo ?? 'SIN TÍTULO') }}"</span> HA SIDO CARGADA
-                    CORRECTAMENTE.
-                    <br><br>
-                    CONSERVA TU NÚMERO DE RADICADO:
+                <p class="info-paragraph">
+                    Tu proyecto escénico titulado
+                    <span class="project-highlight">"{{ mb_strtoupper($proyecto->titulo ?? 'SIN TÍTULO') }}"</span>
+                    ha sido cargado de forma correcta. Ahora forma parte de la convocatoria de obras vivas.
                 </p>
 
-                <div class="radicado-box">
-                    <span class="radicado-label">NÚMERO DE RADICADO</span>
-                    <div class="font-bebas radicado-code">{{ $proyecto->codigo_radicado ?? '2026-INC-000' }}</div>
+                <!-- Bloque Radicado Estilo Param-Card -->
+                <div class="radicado-card">
+                    <span class="radicado-label">Código de Radicado</span>
+                    <div class="radicado-code">{{ $proyecto->codigo_radicado ?? '2026-THEAT-000' }}</div>
                 </div>
 
-                <div class="action-container">
-                    <div class="font-bebas action-title">HAZ SEGUIMIENTO A TU POSTULACIÓN POR CADA ETAPA</div>
+                <!-- Call To Action Integrado -->
+                <div class="action-section">
+                    <div class="action-text">Conoce el estado de tu propuesta en cada etapa:</div>
 
-                    <a href="https://incentivos.actores.tech/proyectos-inscritos" class="font-bebas btn-industrial">
-                        VER MI ESTADO →
+                    <a href="{{ url(route('inscritos.publico')) }}" class="btn-premium">
+                        Ver mi estado ↓
                     </a>
 
-                    <div style="margin-top: 40px;">
-                        <a href="https://incentivos.actores.tech"
-                            style="color: #000; font-size: 10px; text-transform: uppercase; font-weight: 900; letter-spacing: 2px; text-decoration: none; border-bottom: 2px solid #ff6600;">Regresar
-                            al portal principal</a>
+                    <div style="margin-top: 45px;">
+                        <a href="https://incentivos.actores.tech" class="portal-link">
+                            Volver al Portal Principal
+                        </a>
                     </div>
                 </div>
             </div>
 
-            <div class="footer" style="text-align: center; padding: 40px 20px;">
-                <div class="footer-legal">
-                    <img src="https://incentivos.actores.tech/resources/imagenes/logo.png"
-                        alt="Logo Actores"
-                        width="120"
-                        style="display: block; margin: 0 auto 20px auto; border: 0;">
+            <!-- Footer Corporativo -->
+            <div class="footer-section">
+                <img src="https://incentivos.actores.tech/resources/imagenes/logo.png" alt="Actores S.C.G."
+                    width="110" style="display: block; margin: 0 auto 25px auto; opacity: 0.8;">
 
-                    ACTORES S.C.G. | SOCIEDAD COLOMBIANA DE GESTIÓN<br>
-                    SISTEMA DE POSTULACIÓN DE INCENTIVOS 2026<br>
-                    <span style="color: #ff6600; display: block; margin-top: 15px; font-weight: bold;">MENSAJE DEL SISTEMA • NO RESPONDER</span>
+                <div class="footer-text">
+                    Actores Sociedad Colombiana de Gestión<br>
+                    Plataforma del Sistema de Incentivos Teatrales 2026<br>
+                    <span style="color: #D4DF2F; font-weight: 600; display: block; margin-top: 15px;">Mensaje Automático
+                        · No Responder</span>
                 </div>
             </div>
+
         </div>
     </div>
 </body>

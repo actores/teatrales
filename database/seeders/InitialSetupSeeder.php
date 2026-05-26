@@ -15,7 +15,7 @@ class InitialSetupSeeder extends Seeder
         // Desactivar llaves foráneas para evitar errores durante el seed
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
 
-       
+
         $estados = [
             ['id' => 1, 'nombre' => 'Inscrito / En Revisión', 'descripcion' => 'Socio completó Etapa 1. Auditor validando.', 'es_final' => 0],
             ['id' => 2, 'nombre' => 'Debe subsanar', 'descripcion' => 'Socio debe corregir documentos de Etapa 1.', 'es_final' => 0],
@@ -51,11 +51,11 @@ class InitialSetupSeeder extends Seeder
             [
                 'id' => 1,
                 'convocatoria_id' => 1,
-                'nombre' => 'ETAPA 1', // Agrupamos todo lo inicial
+                'nombre' => 'ETAPA 1',
                 'orden' => 1,
                 'es_subsanable' => 1,
-                'fecha_inicio' => '2026-03-09 00:00:00',
-                'fecha_fin' => '2026-04-24 23:59:59',
+                'fecha_inicio' => '2026-05-25 00:00:00', // ayer
+                'fecha_fin' => '2026-06-10 23:59:59',
             ],
             [
                 'id' => 2,
@@ -63,8 +63,8 @@ class InitialSetupSeeder extends Seeder
                 'nombre' => 'SUBSANACIÓN',
                 'orden' => 2,
                 'es_subsanable' => 0,
-                'fecha_inicio' => '2026-04-25 00:00:00',
-                'fecha_fin' => '2026-05-13 23:59:59',
+                'fecha_inicio' => '2026-06-11 00:00:00',
+                'fecha_fin' => '2026-06-25 23:59:59',
             ],
             [
                 'id' => 3,
@@ -72,26 +72,26 @@ class InitialSetupSeeder extends Seeder
                 'nombre' => 'ETAPA 2',
                 'orden' => 3,
                 'es_subsanable' => 0,
-                'fecha_inicio' => '2026-05-14 00:00:00',
-                'fecha_fin' => '2026-06-24 23:59:59',
+                'fecha_inicio' => '2026-06-26 00:00:00',
+                'fecha_fin' => '2026-07-31 23:59:59',
             ],
             [
                 'id' => 4,
                 'convocatoria_id' => 1,
-                'nombre' => 'ETAPA 3', // El hito final
+                'nombre' => 'ETAPA 3',
                 'orden' => 4,
                 'es_subsanable' => 0,
-                'fecha_inicio' => '2026-06-25 00:00:00',
-                'fecha_fin' => '2026-10-31 23:59:59',
+                'fecha_inicio' => '2026-08-01 00:00:00',
+                'fecha_fin' => '2026-09-15 23:59:59',
             ],
-             [
+            [
                 'id' => 5,
                 'convocatoria_id' => 1,
-                'nombre' => 'ETAPA 4', // El hito final
+                'nombre' => 'ETAPA 4',
                 'orden' => 5,
                 'es_subsanable' => 0,
-                'fecha_inicio' => '2026-06-25 00:00:00',
-                'fecha_fin' => '2026-10-31 23:59:59',
+                'fecha_inicio' => '2026-09-16 00:00:00',
+                'fecha_fin' => '2026-12-31 23:59:59',
             ]
         ];
 

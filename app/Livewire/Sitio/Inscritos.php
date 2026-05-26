@@ -58,7 +58,7 @@ class Inscritos extends Component
 
                 // Lógica de color: Naranja si es seleccionado, opaco si es cualquier otro
                 $proyecto->color_clase = (strtoupper($nombreEstadoActual) == 'SELECCIONADO')
-                    ? 'text-brand-orange drop-shadow-[0_0_15px_rgba(255,114,0,0.5)]'
+                    ? 'text-gold drop-shadow-[0_0_15px_rgba(253,190,18,0.5)]'
                     : 'text-white/20';
             }
 

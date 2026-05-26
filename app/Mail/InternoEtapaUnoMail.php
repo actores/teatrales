@@ -5,8 +5,6 @@ namespace App\Mail;
 use App\Models\Proyecto;
 use App\Models\User;
 use Illuminate\Bus\Queueable;
-// COMENTA O ELIMINA ESTA LÍNEA:
-// use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -15,7 +13,6 @@ use Illuminate\Mail\Mailables\Address;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Storage;
 
-// ELIMINA EL "implements ShouldQueue" AQUÍ ABAJO:
 class InternoEtapaUnoMail extends Mailable
 {
     use Queueable, SerializesModels;
@@ -33,8 +30,7 @@ class InternoEtapaUnoMail extends Mailable
      */
     public function __construct(Proyecto $proyecto, User $socio, array $config, $director = null)
     {
-        // Al ser síncrono, ya no hay riesgo de pérdida por serialización de cola,
-        // pero mantenemos la carga de relaciones por seguridad.
+        // Se mantiene la carga síncrona y segura de las relaciones
         $this->proyecto = $proyecto->relationLoaded('documentos') ? $proyecto : $proyecto->load('documentos');
         $this->socio = $socio;
         $this->config = $config;
@@ -47,17 +43,17 @@ class InternoEtapaUnoMail extends Mailable
     }
 
     /**
-     * Define el asunto, dirección de respuesta y copia oculta.
+     * Define el asunto enfocado en Incentivos Teatrales, dirección de respuesta y copia oculta.
      */
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Nueva postulación ' . $this->proyecto->codigo_radicado . ' ' . mb_strtoupper($this->proyecto->titulo),
+            subject: 'Nueva Postulación Teatral [' . $this->proyecto->codigo_radicado . '] - ' . mb_strtoupper($this->proyecto->titulo),
             replyTo: [
                 new Address('incentivos@actores.org.co', 'Incentivos Actores S.C.G.'),
             ],
             bcc: [
-                new Address('sistemas@actores.org.co', 'Área de tecnología'),
+                new Address('sistemas@actores.org.co', 'Área de Tecnología'),
             ],
         );
     }
@@ -81,6 +77,7 @@ class InternoEtapaUnoMail extends Mailable
         $documentos = $this->proyecto->documentos;
 
         foreach ($documentos as $doc) {
+            // Validación de autoría según configuración del formulario
             if (!($doc->tipo_documento_id == 3 && ($this->config['autoria'] ?? '') === 'si')) {
                 if (Storage::disk('public')->exists($doc->ruta_archivo)) {
                     $nombreParaAdjunto = basename($doc->ruta_archivo);

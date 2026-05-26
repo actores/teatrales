@@ -4,15 +4,12 @@ namespace App\Mail;
 
 use App\Models\Proyecto;
 use Illuminate\Bus\Queueable;
-// COMENTA O ELIMINA ESTA LÍNEA:
-// use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Mail\Mailables\Address;
 use Illuminate\Queue\SerializesModels;
 
-// ELIMINA EL "implements ShouldQueue":
 class InternoEtapaDosMail extends Mailable
 {
     use Queueable, SerializesModels;
@@ -20,34 +17,34 @@ class InternoEtapaDosMail extends Mailable
     public $proyecto;
 
     /**
-     * Recibimos el proyecto.
+     * Recibimos el proyecto y cargamos sus relaciones de forma síncrona.
      */
     public function __construct(Proyecto $proyecto)
     {
         $this->proyecto = $proyecto;
         
-        // Cargamos las relaciones; al ser síncrono, esto se pasa directo a la vista
+        // Carga segura de relaciones indispensables para la vista de auditoría
         $this->proyecto->loadMissing(['documentos', 'elenco', 'user']); 
     }
 
     /**
-     * Configuramos el sobre del correo.
+     * Configuramos el sobre del correo para la auditoría de teatro.
      */
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'AUDITORÍA ETAPA 2: ' . $this->proyecto->codigo_radicado . ' - [' . mb_strtoupper($this->proyecto->titulo) . ']',
+            subject: 'AUDITORÍA TEATRAL - ETAPA 2 [' . $this->proyecto->codigo_radicado . '] - ' . mb_strtoupper($this->proyecto->titulo),
             replyTo: [
                 new Address('nhernandez@actores.org.co', 'Incentivos Actores S.C.G.'),
             ],
             bcc: [
-                new Address('sistemas@actores.org.co', 'Área de tecnología'),
+                new Address('sistemas@actores.org.co', 'Área de Tecnología'),
             ],
         );
     }
 
     /**
-     * Define la vista.
+     * Define la vista del correo.
      */
     public function content(): Content
     {
@@ -57,7 +54,7 @@ class InternoEtapaDosMail extends Mailable
     }
 
     /**
-     * Sin adjuntos físicos para evitar saturación.
+     * Sin adjuntos físicos para evitar saturación en el servidor de correo.
      */
     public function attachments(): array
     {

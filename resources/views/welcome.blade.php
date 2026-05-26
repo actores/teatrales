@@ -285,30 +285,63 @@
     <nav :class="scrolled ? 'bg-ink/95 shadow-2xl border-white/5 backdrop-blur-md' : 'bg-transparent border-transparent'"
         class="fixed top-0 inset-x-0 z-[2000] border-b transition-all duration-500 ease-out">
 
-        <div :class="scrolled ? 'py-4' : 'py-7 md:py-9'"
+        <div :class="scrolled ? 'py-3' : 'py-6 md:py-8'"
             class="max-w-[1440px] mx-auto px-6 md:px-10 flex items-center justify-between transition-all duration-500 ease-out">
 
-            <a href="#inicio" class="relative z-[2100] group">
-                <img src="logo_actores.svg" alt="Actores S.C.G."
+            {{-- LOGO --}}
+            <a href="#inicio" class="relative z-[2100] group flex items-center gap-4">
+                <img src="{{ asset('resources/imagenes/logo.png') }}" alt="Actores S.C.G."
                     class="h-10 md:h-12 w-auto transition-all duration-500 group-hover:brightness-125 group-hover:scale-103">
+                <div class="hidden md:block h-8 w-px bg-gradient-to-b from-transparent via-gold/30 to-transparent">
+                </div>
+                <span
+                    class="hidden md:inline-block font-display italic text-gold-lt/80 text-sm tracking-wide group-hover:text-gold-lt transition-colors">
+                    Incentivos Teatrales· 2026
+                </span>
             </a>
 
-            <ul class="hidden lg:flex items-center gap-10">
+            {{-- LINKS DESKTOP --}}
+            <ul class="hidden lg:flex items-center gap-9">
                 <template x-for="link in navLinks" :key="link.href">
                     <li>
                         <a :href="link.href"
-                            class="font-sans text-[11px] uppercase tracking-[0.3em] font-medium text-white/60 hover:text-gold transition-all"
-                            x-text="link.label"></a>
+                            class="relative font-sans text-[11px] uppercase tracking-[0.3em] font-semibold text-white/65 hover:text-gold transition-all group">
+                            <span x-text="link.label"></span>
+                            <span
+                                class="absolute -bottom-1.5 left-0 w-0 h-px bg-gold transition-all duration-500 group-hover:w-full"></span>
+                        </a>
                     </li>
                 </template>
+
+                {{-- NUEVO: Item Proyectos Inscritos --}}
                 <li>
+                    <a href="{{ route('inscritos.publico') }}"
+                        class="relative font-sans text-[11px] uppercase tracking-[0.3em] font-semibold text-gold-lt/80 hover:text-gold-lt transition-all group flex items-center gap-2">
+                        <span class="w-1 h-1 rounded-full bg-gold-lt animate-pulse"></span>
+                        Inscritos
+                        <span
+                            class="absolute -bottom-1.5 left-0 w-0 h-px bg-gold-lt transition-all duration-500 group-hover:w-full"></span>
+                    </a>
+                </li>
+
+                {{-- BOTÓN POSTULARME REFORZADO --}}
+                <li class="ml-2">
                     <a href="#postulate"
-                        class="px-8 py-3.5 border border-gold/30 text-gold font-display italic hover:bg-gold hover:text-black transition-all duration-500 rounded-[2px]">
-                        Postularme
+                        class="relative inline-flex items-center gap-2 px-7 py-3.5 bg-gold text-ink font-display italic font-bold text-base rounded-[2px] shadow-[0_8px_25px_-5px_rgba(253,190,18,0.4)] hover:bg-gold-lt hover:shadow-[0_12px_35px_-5px_rgba(212,223,47,0.5)] hover:-translate-y-0.5 transition-all duration-300 group overflow-hidden">
+                        {{-- Brillo decorativo en hover --}}
+                        <span
+                            class="absolute inset-0 -translate-x-full group-hover:translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700"></span>
+                        <span class="relative">Postularme</span>
+                        <svg class="relative w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
                     </a>
                 </li>
             </ul>
 
+            {{-- BOTÓN MOBILE --}}
             <button @click="menuOpen = !menuOpen" :aria-expanded="menuOpen" aria-controls="mobile-menu"
                 aria-label="Abrir menú" class="lg:hidden flex flex-col gap-2 items-end relative z-[2100] p-2">
                 <span class="w-8 h-px bg-white transition-all duration-300 transform origin-center"
@@ -320,20 +353,37 @@
             </button>
         </div>
 
+        {{-- MENÚ MOBILE --}}
         <div id="mobile-menu" x-show="menuOpen" x-transition.opacity.duration.500ms x-trap="menuOpen"
             class="fixed inset-0 h-screen w-screen bg-[#0a060e] flex flex-col items-center justify-center z-[2050]"
             style="display: none;">
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_#1a0f25_0%,_transparent_100%)] opacity-50"></div>
+            <div
+                class="absolute inset-0 bg-[radial-gradient(circle_at_center,_#1a0f25_0%,_transparent_100%)] opacity-50">
+            </div>
             <nav class="flex flex-col items-center gap-6 relative z-10 w-full px-6 text-center">
                 <span class="font-display italic text-gold text-xl mb-2 opacity-50">Explorar Convocatoria</span>
+
                 <template x-for="link in navLinks" :key="link.href">
                     <a :href="link.href" @click="menuOpen = false" x-text="link.label"
                         class="font-sans font-black text-4xl md:text-5xl text-white uppercase tracking-tighter hover:text-gold transition-colors"></a>
                 </template>
+
+                {{-- NUEVO: Inscritos en mobile --}}
+                <a href="{{ route('inscritos.publico') }}" @click="menuOpen = false"
+                    class="font-sans font-black text-4xl md:text-5xl text-gold-lt uppercase tracking-tighter hover:text-gold transition-colors flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-gold-lt animate-pulse"></span>
+                    Inscritos
+                </a>
+
                 <div class="h-px w-12 bg-gold/30 my-4"></div>
+
+                {{-- BOTÓN POSTULARME MOBILE REFORZADO --}}
                 <a href="#postulate" @click="menuOpen = false"
-                    class="px-10 py-5 bg-gold text-black font-sans font-extrabold uppercase text-[11px] tracking-[0.2em] rounded-[2px] shadow-[0_10px_30px_rgba(253,190,18,0.2)]">
-                    Postularme ahora
+                    class="relative inline-flex items-center gap-3 px-12 py-5 bg-gold text-ink font-display italic font-bold text-lg rounded-[2px] shadow-[0_15px_40px_rgba(253,190,18,0.35)] hover:bg-gold-lt transition-all duration-300 group overflow-hidden">
+                    <span
+                        class="absolute inset-0 -translate-x-full group-hover:translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700"></span>
+                    <span class="relative">Postularme ahora</span>
+                    <span class="relative">→</span>
                 </a>
             </nav>
         </div>
@@ -346,18 +396,17 @@
 
             <img src="{{ asset('resources/imagenes/hero_teatrales.webp') }}" alt="Incentivos Teatrales"
                 class="w-full h-full object-cover opacity-25 transition-all duration-[4500ms] ease-out transform"
-                :class="heroLoaded ? 'scale-100 blur-0' : 'scale-110 blur-[2px]'"
-                loading="eager">
+                :class="heroLoaded ? 'scale-100 blur-0' : 'scale-110 blur-[2px]'" loading="eager">
         </div>
 
         <!-- CONTENEDOR CON SUPER PAUSA: 2.5 segundos de espera -->
         <div class="relative z-20 w-full max-w-[1200px] px-6 text-center pt-32 md:pt-40 transition-opacity duration-1000"
-            :class="heroLoaded ? 'opacity-100' : 'opacity-0'"
-            style="transition-delay: 2500ms;">
+            :class="heroLoaded ? 'opacity-100' : 'opacity-0'" style="transition-delay: 2500ms;">
 
             <!-- 1. Píldora de introducción: Impacto tipo "Ticket" Unificado -->
             <div class="anim-fade-up" style="animation-delay: 3300ms;">
-                <span class="inline-block text-gold-lt text-xs uppercase tracking-[0.45em] mb-8 font-sans font-bold opacity-90 border border-gold-lt/20 px-4 py-1.5 bg-gold-lt/[0.02]">
+                <span
+                    class="inline-block text-gold-lt text-xs uppercase tracking-[0.45em] mb-8 font-sans font-bold opacity-90 border border-gold-lt/20 px-4 py-1.5 bg-gold-lt/[0.02]">
                     Convocatoria Oficial
                 </span>
             </div>
@@ -370,16 +419,20 @@
             </div>
 
             <!-- 3. Título con escala dramática e independiente para celular -->
-            <h1 class="font-display font-light text-[2.2rem] sm:text-[clamp(1.8rem,4vw,3rem)] leading-[1.1] sm:leading-[1.15] tracking-wide text-white/90 mb-6 max-w-3xl mx-auto anim-fade-up" style="animation-delay: 3900ms;">
-                <span class="text-white/70 block sm:inline text-[1.8rem] sm:text-inherit mb-1 sm:mb-0">Tu obra merece</span>
+            <h1 class="font-display font-light text-[2.2rem] sm:text-[clamp(1.8rem,4vw,3rem)] leading-[1.1] sm:leading-[1.15] tracking-wide text-white/90 mb-6 max-w-3xl mx-auto anim-fade-up"
+                style="animation-delay: 3900ms;">
+                <span class="text-white/70 block sm:inline text-[1.8rem] sm:text-inherit mb-1 sm:mb-0">Tu obra
+                    merece</span>
                 <!-- QUITAMOS 'sm:text-inherit' PARA QUE EL VERDE SEA PERMANENTE -->
-                <em class="italic font-normal text-gold-lt block sm:inline text-[2.6rem] tracking-normal">el escenario.</em>
+                <em class="italic font-normal text-gold-lt block sm:inline text-[2.6rem] tracking-normal">el
+                    escenario.</em>
             </h1>
 
             <!-- 4. Párrafo original intacto -->
             <p class="font-sans text-base md:text-lg text-white/50 max-w-xl mx-auto mb-16 font-light leading-relaxed anim-fade-up"
                 style="animation-delay: 4100ms;">
-                Postula tu proyecto escénico y conviértelo en una <span class="text-white border-b border-gold/20">obra viva</span>.
+                Postula tu proyecto escénico y conviértelo en una <span class="text-white border-b border-gold/20">obra
+                    viva</span>.
             </p>
 
             <!-- 5. Cierre y Botón Original Premium -->
@@ -594,15 +647,18 @@
             <div class="w-full max-w-6xl mx-auto px-4">
                 <div class="divide-y divide-white/[0.06] border-y border-white/[0.06]">
                     <template x-for="(item, i) in calendario" :key="i">
-                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 py-6 px-4 hover:bg-white/[0.01] transition-all duration-300 items-start group">
+                        <div
+                            class="grid grid-cols-1 md:grid-cols-12 gap-6 py-6 px-4 hover:bg-white/[0.01] transition-all duration-300 items-start group">
 
                             <!-- COLUMNA INDICADORA (Fase / Etapa) -->
-                            <div class="md:col-span-2 flex md:flex-col items-center justify-start md:text-center gap-4 md:gap-2 pt-1">
+                            <div
+                                class="md:col-span-2 flex md:flex-col items-center justify-start md:text-center gap-4 md:gap-2 pt-1">
                                 <div class="w-10 h-10 flex-none rounded-full flex items-center justify-center font-serif text-xs font-semibold italic border bg-night transition-transform duration-300 group-hover:scale-105"
                                     :style="`border-color: ${item.color}; color: ${item.color}`" x-text="item.roman">
                                 </div>
                                 <!-- Cambiado para que sea dinámico basado en si es Etapa o Hito Especial -->
-                                <span class="font-mono text-[10px] text-white/40 uppercase tracking-[2px] font-medium block"
+                                <span
+                                    class="font-mono text-[10px] text-white/40 uppercase tracking-[2px] font-medium block"
                                     x-text="item.roman === '★' ? 'Evento' : 'Fase ' + item.roman">
                                 </span>
                             </div>
@@ -621,7 +677,8 @@
                                     x-text="item.date"></div>
 
                                 <template x-if="item.duration">
-                                    <span class="inline-block font-mono text-[0.55rem] tracking-[0.15em] uppercase px-2 py-1 rounded-[2px] bg-gold/10 text-gold mt-2 border border-gold/20"
+                                    <span
+                                        class="inline-block font-mono text-[0.55rem] tracking-[0.15em] uppercase px-2 py-1 rounded-[2px] bg-gold/10 text-gold mt-2 border border-gold/20"
                                         x-text="item.duration"></span>
                                 </template>
                             </div>
@@ -651,15 +708,18 @@
                 </p>
             </div>
 
-            <div class="prep-line w-full flex flex-wrap justify-center md:grid md:grid-cols-4 gap-y-8 max-w-4xl mx-auto">
+            <div
+                class="prep-line w-full flex flex-wrap justify-center md:grid md:grid-cols-4 gap-y-8 max-w-4xl mx-auto">
                 <template x-for="(step, i) in preparate" :key="i">
-                    <button @click="active = i" class="w-1/2 md:w-full px-4 text-center group flex flex-col items-center" :aria-pressed="active === i">
+                    <button @click="active = i"
+                        class="w-1/2 md:w-full px-4 text-center group flex flex-col items-center"
+                        :aria-pressed="active === i">
 
                         <div class="w-[52px] h-[52px] flex-none mx-auto mb-4 rounded-full flex items-center justify-center font-serif text-base font-semibold italic border-[1.5px] bg-plum relative z-10 transition-all duration-300 group-hover:scale-110"
                             :class="active === i && 'scale-110'"
                             :style="active === i ?
-                    `background: ${step.color}; color: ${step.textOnColor}; border-color: ${step.color}` :
-                    `border-color: ${step.color}; color: ${step.color}`"
+                                `background: ${step.color}; color: ${step.textOnColor}; border-color: ${step.color}` :
+                                `border-color: ${step.color}; color: ${step.color}`"
                             x-text="step.roman"></div>
 
                         <div class="font-display text-[0.85rem] italic leading-tight transition-colors duration-300 max-w-[160px] mx-auto"
@@ -676,11 +736,13 @@
 
                         <div>
                             <div class="font-display text-2xl italic text-cream mb-2"
-                                x-text="i === 0 ? 'INSCRIPCIÓN Y VERIFICACIÓN INICIAL' : `Etapa ${step.roman} — ${step.name}`"></div>
+                                x-text="i === 0 ? 'INSCRIPCIÓN Y VERIFICACIÓN INICIAL' : `Etapa ${step.roman} — ${step.name}`">
+                            </div>
                             <div class="font-mono text-xs tracking-[0.2em] uppercase text-gold mb-5"
                                 x-text="step.time"></div>
                             <p class="text-base font-light leading-[1.85] text-cream/60" x-text="step.desc"></p>
-                            <div class="bg-gold/10 border border-gold/20 rounded-[2px] p-5 mt-5 text-sm italic text-gold/85 leading-[1.6]">
+                            <div
+                                class="bg-gold/10 border border-gold/20 rounded-[2px] p-5 mt-5 text-sm italic text-gold/85 leading-[1.6]">
                                 <strong class="not-italic text-gold" x-text="step.alert.title"></strong>
                                 <span x-text="' ' + step.alert.body"></span>
                             </div>
@@ -691,15 +753,18 @@
                                 x-text="step.docsTitle"></h4>
                             <ul>
                                 <template x-for="doc in step.docs" :key="doc.label">
-                                    <li class="py-2.5 border-b border-white/5 text-[0.95rem] font-light text-cream/70 leading-[1.5]">
+                                    <li
+                                        class="py-2.5 border-b border-white/5 text-[0.95rem] font-light text-cream/70 leading-[1.5]">
 
                                         <template x-if="doc.note">
                                             <div class="w-full">
                                                 <div class="flex items-start gap-3">
                                                     <span class="text-gold font-mono text-xs mt-1 flex-none">→</span>
-                                                    <strong class="font-medium text-cream/90" x-text="doc.label"></strong>
+                                                    <strong class="font-medium text-cream/90"
+                                                        x-text="doc.label"></strong>
                                                 </div>
-                                                <p class="text-xs text-cream/50 font-light mt-1 pl-5 leading-normal" x-text="doc.note"></p>
+                                                <p class="text-xs text-cream/50 font-light mt-1 pl-5 leading-normal"
+                                                    x-text="doc.note"></p>
                                             </div>
                                         </template>
 
@@ -710,7 +775,8 @@
                                                     <span x-text="doc.label"></span>
                                                 </div>
                                                 <template x-if="doc.url">
-                                                    <a :href="doc.url" download class="flex-none text-[0.65rem] font-mono uppercase tracking-wider text-gold hover:text-white border border-gold/30 hover:border-white/50 px-2 py-0.5 rounded transition-colors duration-200 bg-gold/5 hover:bg-transparent">
+                                                    <a :href="doc.url" download
+                                                        class="flex-none text-[0.65rem] font-mono uppercase tracking-wider text-gold hover:text-white border border-gold/30 hover:border-white/50 px-2 py-0.5 rounded transition-colors duration-200 bg-gold/5 hover:bg-transparent">
                                                         Descargar ↓
                                                     </a>
                                                 </template>
@@ -742,20 +808,24 @@
                     Causales de<br><em class="italic text-gold-lt">exclusión</em>
                 </h2>
                 <p class="text-lg italic font-light text-cream/60 leading-[1.8] mx-auto max-w-[540px]">
-                    Serán excluidos de la convocatoria los proyectos que incurran en cualquiera de las siguientes situaciones:
+                    Serán excluidos de la convocatoria los proyectos que incurran en cualquiera de las siguientes
+                    situaciones:
                 </p>
             </div>
 
             <div class="grid md:grid-cols-2 gap-16 reveal">
                 <div class="flex flex-col gap-12">
                     <div>
-                        <h3 class="font-display text-xl italic text-cream pb-3 mb-5 border-b border-white/[0.06] uppercase tracking-wide">
+                        <h3
+                            class="font-display text-xl italic text-cream pb-3 mb-5 border-b border-white/[0.06] uppercase tracking-wide">
                             El Proponente
                         </h3>
                         <ul>
                             <template x-for="item in exclusion.proponente" :key="item">
-                                <li class="flex gap-3 py-3 border-b border-white/5 text-[0.95rem] font-light text-cream/60 leading-[1.6]">
-                                    <span class="w-5 h-5 mt-0.5 flex-none rounded-full flex items-center justify-center text-[0.65rem] bg-[rgba(122,30,30,0.3)] text-[#e07070]">✕</span>
+                                <li
+                                    class="flex gap-3 py-3 border-b border-white/5 text-[0.95rem] font-light text-cream/60 leading-[1.6]">
+                                    <span
+                                        class="w-5 h-5 mt-0.5 flex-none rounded-full flex items-center justify-center text-[0.65rem] bg-[rgba(122,30,30,0.3)] text-[#e07070]">✕</span>
                                     <span x-text="item"></span>
                                 </li>
                             </template>
@@ -763,13 +833,16 @@
                     </div>
 
                     <div>
-                        <h3 class="font-display text-xl italic text-cream pb-3 mb-5 border-b border-white/[0.06] uppercase tracking-wide">
+                        <h3
+                            class="font-display text-xl italic text-cream pb-3 mb-5 border-b border-white/[0.06] uppercase tracking-wide">
                             El Director
                         </h3>
                         <ul>
                             <template x-for="item in exclusion.director" :key="item">
-                                <li class="flex gap-3 py-3 border-b border-white/5 text-[0.95rem] font-light text-cream/60 leading-[1.6]">
-                                    <span class="w-5 h-5 mt-0.5 flex-none rounded-full flex items-center justify-center text-[0.65rem] bg-[rgba(122,30,30,0.3)] text-[#e07070]">✕</span>
+                                <li
+                                    class="flex gap-3 py-3 border-b border-white/5 text-[0.95rem] font-light text-cream/60 leading-[1.6]">
+                                    <span
+                                        class="w-5 h-5 mt-0.5 flex-none rounded-full flex items-center justify-center text-[0.65rem] bg-[rgba(122,30,30,0.3)] text-[#e07070]">✕</span>
                                     <span x-text="item"></span>
                                 </li>
                             </template>
@@ -779,13 +852,16 @@
 
                 <div class="flex flex-col gap-12">
                     <div>
-                        <h3 class="font-display text-xl italic text-cream pb-3 mb-5 border-b border-white/[0.06] uppercase tracking-wide">
+                        <h3
+                            class="font-display text-xl italic text-cream pb-3 mb-5 border-b border-white/[0.06] uppercase tracking-wide">
                             Documentación
                         </h3>
                         <ul>
                             <template x-for="item in exclusion.documentacion" :key="item">
-                                <li class="flex gap-3 py-3 border-b border-white/5 text-[0.95rem] font-light text-cream/60 leading-[1.6]">
-                                    <span class="w-5 h-5 mt-0.5 flex-none rounded-full flex items-center justify-center text-[0.65rem] bg-[rgba(122,30,30,0.3)] text-[#e07070]">✕</span>
+                                <li
+                                    class="flex gap-3 py-3 border-b border-white/5 text-[0.95rem] font-light text-cream/60 leading-[1.6]">
+                                    <span
+                                        class="w-5 h-5 mt-0.5 flex-none rounded-full flex items-center justify-center text-[0.65rem] bg-[rgba(122,30,30,0.3)] text-[#e07070]">✕</span>
                                     <span x-text="item"></span>
                                 </li>
                             </template>
@@ -793,13 +869,16 @@
                     </div>
 
                     <div>
-                        <h3 class="font-display text-xl italic text-cream pb-3 mb-5 border-b border-white/[0.06] uppercase tracking-wide">
+                        <h3
+                            class="font-display text-xl italic text-cream pb-3 mb-5 border-b border-white/[0.06] uppercase tracking-wide">
                             El Elenco
                         </h3>
                         <ul>
                             <template x-for="item in exclusion.elenco" :key="item">
-                                <li class="flex gap-3 py-3 border-b border-white/5 text-[0.95rem] font-light text-cream/60 leading-[1.6]">
-                                    <span class="w-5 h-5 mt-0.5 flex-none rounded-full flex items-center justify-center text-[0.65rem] bg-[rgba(122,30,30,0.3)] text-[#e07070]">✕</span>
+                                <li
+                                    class="flex gap-3 py-3 border-b border-white/5 text-[0.95rem] font-light text-cream/60 leading-[1.6]">
+                                    <span
+                                        class="w-5 h-5 mt-0.5 flex-none rounded-full flex items-center justify-center text-[0.65rem] bg-[rgba(122,30,30,0.3)] text-[#e07070]">✕</span>
                                     <span x-text="item"></span>
                                 </li>
                             </template>
@@ -809,9 +888,11 @@
             </div>
             <!-- NOTA ACLARATORIA -->
             <div class="mt-16 pt-6 border-t border-white/[0.06] reveal">
-                <p class="text-[0.9rem] italic font-light text-cream/40 leading-[1.7] border-l-2 border-gold-lt/30 pl-4 max-w-[800px]">
+                <p
+                    class="text-[0.9rem] italic font-light text-cream/40 leading-[1.7] border-l-2 border-gold-lt/30 pl-4 max-w-[800px]">
                     <strong class="not-italic font-medium text-gold-lt">Nota aclaratoria:</strong>
-                    Estas son algunas de las situaciones más comunes. Para conocer la totalidad de las causales, consulta el documento oficial de la convocatoria, literal 14 “Causales de exclusión” (pág. 21).
+                    Estas son algunas de las situaciones más comunes. Para conocer la totalidad de las causales,
+                    consulta el documento oficial de la convocatoria, literal 14 “Causales de exclusión” (pág. 21).
                 </p>
             </div>
         </div>
@@ -835,7 +916,8 @@
                     El escenario<br><em class="italic text-gold-lt">te espera.</em>
                 </h2>
                 <p class="text-lg font-light leading-[1.85] text-cream/60 my-6">
-                    Ingresá a la plataforma oficial de incentivos, cargá tu propuesta y continuá tu postulación a tu ritmo antes del cierre de la convocatoria.
+                    Ingresá a la plataforma oficial de incentivos, cargá tu propuesta y continuá tu postulación a tu
+                    ritmo antes del cierre de la convocatoria.
                 </p>
 
                 <div class="flex flex-col sm:flex-row sm:items-center gap-4 w-full">
@@ -850,27 +932,105 @@
                 </div>
             </div>
 
-            <div class="reveal bg-gold/5 border border-gold/20 rounded p-10 relative overflow-hidden">
-                <div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent">
+            <div class="reveal relative group">
+                {{-- Halo decorativo de fondo (genera profundidad) --}}
+                <div
+                    class="absolute -inset-1 bg-gradient-to-br from-gold/20 via-gold-lt/10 to-velvet/20 rounded blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-700">
                 </div>
-                <div class="font-display text-xl italic text-cream mb-1">¿Cómo funciona el portal?</div>
-                <div class="font-mono text-[0.6rem] tracking-[0.18em] uppercase text-white/15 mb-7">Proceso paso a paso</div>
 
-                <ul class="mb-8">
-                    <template x-for="(step, i) in portalSteps" :key="i">
-                        <li class="flex items-center gap-3 py-2.5 border-b border-white/5 text-[0.92rem] font-light text-cream/65">
-                            <span class="w-5 h-5 rounded-full border border-gold/40 flex items-center justify-center font-mono text-[0.6rem] text-gold flex-none">
-                                •
-                            </span>
-                            <span x-text="step"></span>
-                        </li>
-                    </template>
-                </ul>
+                <div
+                    class="relative bg-gradient-to-br from-gold/[0.08] via-gold/[0.04] to-transparent border border-gold/30 rounded p-10 overflow-hidden backdrop-blur-sm">
 
-                <button @click="modalOpen = true"
-                    class="w-full bg-gold text-ink py-4 font-display font-bold rounded-[2px] uppercase tracking-wider hover:bg-gold-lt hover:-translate-y-0.5 transition-all duration-300">
-                    Postularme Ahora ✦
-                </button>
+                    {{-- Línea superior de acento --}}
+                    <div
+                        class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent">
+                    </div>
+
+                    {{-- Decoración: número grande de fondo --}}
+                    <div
+                        class="absolute -top-6 -right-4 font-display italic text-[10rem] leading-none text-gold/[0.04] select-none pointer-events-none">
+                        04
+                    </div>
+
+                    {{-- Marca decorativa esquina --}}
+                    <div class="absolute top-4 right-4 flex items-center gap-2">
+                        <span class="font-mono text-[0.55rem] tracking-[0.2em] uppercase text-gold/40">Paso a
+                            paso</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+                    </div>
+
+                    {{-- ENCABEZADO --}}
+                    <div class="relative mb-8">
+                        <span
+                            class="inline-block font-mono text-[0.6rem] tracking-[0.3em] uppercase text-gold/70 mb-3">
+                            Portal de postulantes
+                        </span>
+                        <h3 class="font-display font-black text-3xl md:text-4xl leading-[1.05] text-cream mb-2">
+                            ¿Cómo funciona <em class="italic text-gold-lt">el portal?</em>
+                        </h3>
+                        <p class="font-serif italic text-base text-cream/50 leading-relaxed">
+                            Un proceso guiado de cuatro momentos para acompañar tu postulación.
+                        </p>
+                    </div>
+
+                    {{-- LISTA DE PASOS --}}
+                    <ul class="mb-8 relative">
+                        <template x-for="(step, i) in portalSteps" :key="i">
+                            <li
+                                class="flex items-start gap-4 py-4 border-b border-white/[0.06] last:border-0 group/item">
+                                {{-- Número del paso (mucho más prominente) --}}
+                                <div class="flex-none flex flex-col items-center gap-1 pt-0.5">
+                                    <span class="font-mono text-[0.55rem] tracking-[0.15em] uppercase text-gold/50">
+                                        0<span x-text="i + 1"></span>
+                                    </span>
+                                    <span
+                                        class="w-8 h-8 rounded-full bg-gold/10 border border-gold/40 flex items-center justify-center font-display italic text-sm font-bold text-gold group-hover/item:bg-gold group-hover/item:text-ink transition-all duration-300">
+                                        <span x-text="i + 1"></span>
+                                    </span>
+                                </div>
+
+                                {{-- Texto del paso --}}
+                                <span
+                                    class="text-[0.95rem] font-light leading-[1.6] text-cream/70 group-hover/item:text-cream transition-colors duration-300 pt-1.5"
+                                    x-text="step"></span>
+                            </li>
+                        </template>
+                    </ul>
+
+                    {{-- LINK DE SEGUIMIENTO (reemplaza al botón) --}}
+                    <div class="relative mt-8 pt-7 border-t border-gold/15">
+                        <a href="{{ route('inscritos.publico') }}"
+                            class="group/link flex items-start gap-4 -m-2 p-3 rounded transition-all duration-300 hover:bg-gold/[0.04]">
+
+                            {{-- Icono decorativo --}}
+                            <div
+                                class="flex-none w-10 h-10 rounded-full border border-gold/30 bg-gold/5 flex items-center justify-center group-hover/link:border-gold/60 group-hover/link:bg-gold/15 transition-all duration-300">
+                                <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.5">
+                                    <circle cx="11" cy="11" r="7"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                            </div>
+
+                            {{-- Texto del link --}}
+                            <div class="flex-1 min-w-0">
+                                <span
+                                    class="font-mono text-[0.6rem] tracking-[0.25em] uppercase text-gold/70 mb-1 block">
+                                    ¿Ya te postulaste?
+                                </span>
+                                <p
+                                    class="font-display italic text-lg text-cream group-hover/link:text-gold-lt transition-colors duration-300 leading-tight">
+                                    Consulta el estado de tu postulación
+                                    <span
+                                        class="inline-block ml-1 transform group-hover/link:translate-x-1 transition-transform duration-300">→</span>
+                                </p>
+                                <p class="font-sans text-xs font-light text-cream/40 mt-1.5 leading-relaxed">
+                                    Sigue el avance de tu proyecto en el directorio público de inscritos.
+                                </p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>

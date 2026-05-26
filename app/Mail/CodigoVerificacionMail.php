@@ -3,13 +3,13 @@
 namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Queue\SerializesModels;
 
-class CodigoVerificacionMail extends Mailable implements ShouldQueue
+class CodigoVerificacionMail extends Mailable
 {
     use Queueable, SerializesModels;
 
@@ -17,26 +17,29 @@ class CodigoVerificacionMail extends Mailable implements ShouldQueue
     public $user;
 
     /**
-     * Recibimos el código y el usuario desde el componente
+     * Recibimos el código y el usuario desde el componente de forma síncrona.
      */
     public function __construct($codigo, $user)
     {
         $this->codigo = $codigo;
-        $this->user = $user; // IMPORTANTE: Sin esta línea, la vista no verá al usuario
+        $this->user = $user;
     }
 
     /**
-     * Asunto del correo
+     * Asunto del correo y configuración del remitente.
      */
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Tu Código de Acceso - Convocatoria 2026',
+            subject: $this->codigo . ' es tu código de verificación - Incentivos Teatrales 2026',
+            replyTo: [
+                new Address('incentivos@actores.org.co', 'Incentivos Actores S.C.G.'),
+            ],
         );
     }
 
     /**
-     * Vista del correo
+     * Vista del correo.
      */
     public function content(): Content
     {
@@ -45,6 +48,9 @@ class CodigoVerificacionMail extends Mailable implements ShouldQueue
         );
     }
 
+    /**
+     * Sin adjuntos.
+     */
     public function attachments(): array
     {
         return [];
